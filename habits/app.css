@@ -103,6 +103,7 @@ svg{display:block}
 .hicon.sunnah{background:var(--gold-soft);color:#A07D41}
 .hicon.dishes{background:#E4EEF0;color:#5E8C93}
 .hicon.quran{background:var(--sage-soft);color:var(--sage-deep)}
+.hicon.finance{background:#F1E6EE;color:#9A6B8C}
 .hicon.tidy{background:var(--rose-soft);color:var(--rose-deep)}
 
 .habit-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}

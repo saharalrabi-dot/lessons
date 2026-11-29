@@ -31,6 +31,7 @@ const ICONS = {
   sunnah: '<svg viewBox="0 0 24 24"><path d="M19.5 14.6A8 8 0 1 1 9.4 4.5a6.4 6.4 0 0 0 10.1 10.1z"/><path d="M17 4.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>',
   dishes: '<svg viewBox="0 0 24 24"><circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="4"/><path d="M19 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z"/></svg>',
   quran: '<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>',
+  finance: '<svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"/><path d="M4 7.5v10A2.5 2.5 0 0 0 6.5 20H19a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="14.5" r="1.3"/></svg>',
   tidy: '<svg viewBox="0 0 24 24"><path d="M3.5 9.5h17l-1.6 9.6a1.8 1.8 0 0 1-1.8 1.4H6.9a1.8 1.8 0 0 1-1.8-1.4z"/><path d="M8 9.5 10.2 4M16 9.5 13.8 4M9 13.5v3.5M15 13.5v3.5M12 13.5v3.5"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -49,9 +50,11 @@ const HABITS = [
   { id: 'dishes', name: 'تنظيف المواعين', hint: 'بعد وجبة الغداء', units: 1 },
   { id: 'quran',  name: 'قراءة صفحة من القرآن', hint: 'الهدف: صفحة واحدة يوميًا', units: 1 },
   { id: 'tidy',   name: 'إعادة الأشياء إلى مكانها', hint: 'لمسة ترتيب مسائية', units: 1 },
+  { id: 'finance', name: 'الالتزام بالخطة المالية', hint: 'المصروفات اليوم ضمن الخطة', units: 1 },
 ];
 const HABIT = Object.fromEntries(HABITS.map(h => [h.id, h]));
-const TOTAL_ITEMS = 8; // 5 سنن + 3 عادات
+const SUNNAH_GOAL = 4; // هدف السنن اليومي: 4 من 5 يُعد التزامًا مكتملًا
+const SIMPLE = ['dishes', 'quran', 'tidy', 'finance'];
 
 const REM = {
   p_fajr:    { prayer: 'fajr',    unit: 'fajr_q',    name: 'سنة الفجر (قبلية)', title: 'سنة الفجر 🌙', body: 'ركعتا الفجر خيرٌ من الدنيا وما فيها', offset: 0 },
@@ -62,6 +65,7 @@ const REM = {
   dishes:    { habit: 'dishes', name: 'تنظيف المواعين', title: 'وقت المواعين 🫧', body: 'بعد الغداء… دقائق قليلة ومطبخ مرتب', time: '14:30' },
   quran:     { habit: 'quran',  name: 'صفحة من القرآن', title: 'صفحتك من القرآن 📖', body: 'صفحة واحدة تكفي لتنير يومك', time: '21:00' },
   tidy:      { habit: 'tidy',   name: 'الترتيب المسائي', title: 'لمسة ترتيب مسائية 🧺', body: 'إعادة الأشياء إلى أماكنها… وبيت هادئ للغد', time: '20:30' },
+  finance:   { habit: 'finance', name: 'الخطة المالية', title: 'خطتك المالية 💰', body: 'لحظة هادئة لمراجعة مصروفات اليوم حسب الخطة', time: '21:30' },
 };
 const REM_WINDOW_MIN = 45; // لا نرسل تذكيرًا متأخرًا أكثر من 45 دقيقة عن موعده
 
@@ -207,6 +211,9 @@ function normalize(s) {
   out.days = (s.days && typeof s.days === 'object') ? s.days : {};
   out.fired = (s.fired && typeof s.fired === 'object') ? s.fired : {};
   if (!isKey(out.startDate)) out.startDate = d.startDate;
+  out.habitStart = (s.habitStart && typeof s.habitStart === 'object') ? s.habitStart : {};
+  // العادات المضافة لاحقًا تُحتسب من يوم إضافتها فقط
+  if (!isKey(out.habitStart.finance)) out.habitStart.finance = Object.keys(out.days).length ? todayKey() : out.startDate;
   if (!isKey(out.activeDate) || out.activeDate > todayKey()) out.activeDate = todayKey();
   return out;
 }
@@ -253,14 +260,15 @@ function isDone(k, habit, unit) {
 function habitScore(k, hid) {
   const d = state.days[k];
   if (!d) return 0;
-  if (hid === 'sunnah') return d.s ? SUNNAH.filter(u => d.s[u.id]).length / 5 : 0;
+  if (hid === 'sunnah') return d.s ? Math.min(1, SUNNAH.filter(u => d.s[u.id]).length / SUNNAH_GOAL) : 0;
   return d[hid] ? 1 : 0;
 }
 function dayCount(k) {
   const d = state.days[k];
   if (!d) return 0;
-  return (d.s ? SUNNAH.filter(u => d.s[u.id]).length : 0) + ['dishes', 'quran', 'tidy'].filter(h => d[h]).length;
+  return Math.min(SUNNAH_GOAL, d.s ? SUNNAH.filter(u => d.s[u.id]).length : 0) + SIMPLE.filter(h => d[h]).length;
 }
+function dayTarget(k) { return SUNNAH_GOAL + SIMPLE.filter(h => k >= habitStart(h)).length; }
 function toggle(k, habit, unit) {
   const day = state.days[k] || (state.days[k] = {});
   const stamp = new Date().toISOString();
@@ -279,6 +287,11 @@ function toggle(k, habit, unit) {
   askPersist();
   return now;
 }
+function habitStart(hid) {
+  let s = (state.habitStart && state.habitStart[hid]) || effectiveStart();
+  for (const k in state.days) if (k < s && isKey(k) && habitScore(k, hid) > 0) s = k;
+  return s;
+}
 function effectiveStart() {
   let s = state.startDate;
   for (const k in state.days) if (isKey(k) && k < s) s = k;
@@ -286,12 +299,12 @@ function effectiveStart() {
 }
 
 function habitStats(hid) {
-  const start = effectiveStart(), t = todayKey();
+  const start = habitStart(hid), t = todayKey();
   const list = [];
   for (let k = start; k <= t; k = addDays(k, 1)) list.push({ k, s: habitScore(k, hid) });
   let total = 0, committed = 0, longest = 0, run = 0;
   for (const x of list) {
-    total += hid === 'sunnah' ? Math.round(x.s * 5) : x.s;
+    total += hid === 'sunnah' ? sunnahCount(x.k) : x.s;
     if (x.s === 1) { committed++; run++; longest = Math.max(longest, run); } else run = 0;
   }
   // السلسلة الحالية: اليوم لا يكسرها إن لم يُنجز بعد
@@ -303,7 +316,7 @@ function habitStats(hid) {
 }
 // نسبة الالتزام في فترة: اليوم الجاري يُحتسب فقط إن بدأ فيه إنجاز (لأنه لم ينتهِ بعد)
 function rangePct(hid, from, to) {
-  const start = effectiveStart(), t = todayKey();
+  const start = habitStart(hid), t = todayKey();
   let sum = 0, n = 0;
   for (let k = from < start ? start : from; k <= to && k <= t; k = addDays(k, 1)) {
     const s = habitScore(k, hid);
@@ -324,7 +337,7 @@ const MSG = {
 };
 function pick(arr, seed) { let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; return arr[h % arr.length]; }
 function messageFor(k) {
-  const c = dayCount(k), p = c / TOTAL_ITEMS;
+  const c = dayCount(k), p = c / dayTarget(k);
   if (c === 0) {
     const prev = addDays(k, -1);
     if (prev >= effectiveStart() && dayCount(prev) <= 2 && k === todayKey() && Object.keys(state.days).length) return pick(MSG.back, k);
@@ -428,8 +441,8 @@ function habitCards(k) {
   let html = `<section class="card" data-card="sunnah">
     <div class="habit-head">
       <span class="hicon sunnah">${ICONS.sunnah}</span>
-      <div class="t"><h3>السنن الرواتب</h3><div class="hint">12 ركعة في اليوم والليلة</div></div>
-      <span class="count ${sc === 5 ? 'full' : ''}" data-count="sunnah">${sc}/5</span>
+      <div class="t"><h3>السنن الرواتب</h3><div class="hint">يكتمل الهدف بأداء 4 من 5 🌙</div></div>
+      <span class="count ${sc >= SUNNAH_GOAL ? 'full' : ''}" data-count="sunnah">${sc}/5</span>
     </div>`;
   for (const p of PRAYERS) {
     const units = SUNNAH.filter(u => u.prayer === p.id);
@@ -451,17 +464,17 @@ function habitCards(k) {
   return html;
 }
 function ring(k) {
-  const c = dayCount(k), p = c / TOTAL_ITEMS, C = 2 * Math.PI * 50;
+  const c = dayCount(k), T = dayTarget(k), p = c / T, C = 2 * Math.PI * 50;
   return `<div class="ring" role="img" aria-label="نسبة إنجاز اليوم ${Math.round(p * 100)}٪">
     <svg viewBox="0 0 120 120"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7BDBA"/><stop offset=".6" stop-color="#9DB38A"/><stop offset="1" stop-color="#C9A66B"/></linearGradient></defs>
       <circle class="track" cx="60" cy="60" r="50"/>
       <circle class="bar" cx="60" cy="60" r="50" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}"/>
     </svg>
-    <div class="center"><div><div class="pct">${Math.round(p * 100)}<small>٪</small></div><span class="of">${c} من ${TOTAL_ITEMS}</span></div></div>
+    <div class="center"><div><div class="pct">${Math.round(p * 100)}<small>٪</small></div><span class="of">${c} من ${T}</span></div></div>
   </div>`;
 }
 function progressCard(k) {
-  const full = dayCount(k) === TOTAL_ITEMS;
+  const full = dayCount(k) === dayTarget(k);
   return `<section class="card progress-card ${full ? 'full' : ''}" id="progress">
     ${ring(k)}
     <div class="progress-text"><h2>${k === todayKey() ? 'إنجاز اليوم' : 'إنجاز ذلك اليوم'}</h2><p>${messageFor(k)}</p></div>
@@ -502,18 +515,18 @@ function renderHome() {
 function refreshHome(k) {
   const prog = $('#progress');
   if (!prog) return;
-  const C = 2 * Math.PI * 50, c = dayCount(k), p = c / TOTAL_ITEMS;
+  const C = 2 * Math.PI * 50, c = dayCount(k), T = dayTarget(k), p = c / T;
   prog.querySelector('.bar').setAttribute('stroke-dashoffset', (C * (1 - p)).toFixed(1));
   prog.querySelector('.pct').innerHTML = `${Math.round(p * 100)}<small>٪</small>`;
-  prog.querySelector('.of').textContent = `${c} من ${TOTAL_ITEMS}`;
+  prog.querySelector('.of').textContent = `${c} من ${T}`;
   prog.querySelector('.ring').setAttribute('aria-label', `نسبة إنجاز اليوم ${Math.round(p * 100)}٪`);
   prog.querySelector('p').textContent = messageFor(k);
-  prog.classList.toggle('full', c === TOTAL_ITEMS);
+  prog.classList.toggle('full', c === T);
 }
 function refreshCards(root, k) {
   const sc = sunnahCount(k);
-  root.querySelectorAll('[data-count="sunnah"]').forEach(el => { el.textContent = `${sc}/5`; el.classList.toggle('full', sc === 5); });
-  for (const h of ['dishes', 'quran', 'tidy']) {
+  root.querySelectorAll('[data-count="sunnah"]').forEach(el => { el.textContent = `${sc}/5`; el.classList.toggle('full', sc >= SUNNAH_GOAL); });
+  for (const h of SIMPLE) {
     root.querySelectorAll(`[data-card="${h}"]`).forEach(el => el.classList.toggle('done-card', isDone(k, h)));
   }
 }
@@ -521,7 +534,7 @@ function refreshCards(root, k) {
 /* ================= الإحصائيات ================= */
 const pctTxt = p => p === null ? '—' : Math.round(p * 100) + '٪';
 function weekDots(hid) {
-  const t = todayKey(), start = effectiveStart();
+  const t = todayKey(), start = habitStart(hid);
   let s = '';
   for (let i = 6; i >= 0; i--) {
     const k = addDays(t, -i), v = habitScore(k, hid);
@@ -634,7 +647,7 @@ function renderHabitDetail(hid) {
 
   html += `<section class="card hero">
     <div class="num">${st.committed}</div>
-    <p>${hid === 'sunnah' ? 'يومًا مكتملًا بالسنن الخمس' : 'يومًا من الالتزام'} منذ بداية الرحلة</p>
+    <p>${hid === 'sunnah' ? 'يومًا تحقق فيه هدف السنن (4 من 5 فأكثر)' : 'يومًا من الالتزام'} منذ بداية الرحلة</p>
     <div class="note">${note}</div>
   </section>
   <div class="grid2">
@@ -651,12 +664,12 @@ function renderHabitDetail(hid) {
       <div class="seg" role="tablist"><button class="${chartMode === 'week' ? 'on' : ''}" data-act="chart-week">أسبوعي</button><button class="${chartMode === 'month' ? 'on' : ''}" data-act="chart-month">شهري</button></div>
     </div>
     ${lineChart(chartData(hid))}
-    <p class="note">${chartMode === 'week' ? 'نسبة الالتزام لكل أسبوع خلال آخر 8 أسابيع' : 'نسبة الالتزام لكل شهر خلال آخر 6 أشهر'}${hid === 'sunnah' ? ' (محسوبة من عدد السنن المؤدّاة من 5 يوميًا)' : ''}.</p>
+    <p class="note">${chartMode === 'week' ? 'نسبة الالتزام لكل أسبوع خلال آخر 8 أسابيع' : 'نسبة الالتزام لكل شهر خلال آخر 6 أشهر'}${hid === 'sunnah' ? ' (الهدف اليومي 4 سنن من 5)' : ''}.</p>
   </section>`;
 
   if (hid === 'sunnah') {
     html += `<section class="card"><div class="card-head"><h3>كل سنة على حدة · آخر 30 يومًا</h3></div><div class="bars">`;
-    const from = addDays(t, -29), start = effectiveStart();
+    const from = addDays(t, -29), start = habitStart('sunnah');
     for (const u of SUNNAH) {
       let n = 0, done = 0;
       for (let k = from < start ? start : from; k <= t; k = addDays(k, 1)) {
@@ -670,7 +683,7 @@ function renderHabitDetail(hid) {
     html += `</div></section>`;
   }
 
-  const start = effectiveStart();
+  const start = habitStart(hid);
   html += `<section class="card">${monthCalendar(statMonth, (k, d) => {
     let cls = '';
     if (k < start || k > t) cls = 'off';
@@ -693,7 +706,7 @@ function renderHabitDetail(hid) {
     if (v === 0) missed.push(k); else if (v < 1) partial.push(k);
   }
   html += `<details style="margin-top:14px"><summary>أيام لم تُنجز فيها هذه العادة (${missed.length}${partial.length ? ` + ${partial.length} جزئي` : ''})</summary>
-    ${missed.length || partial.length ? `<div class="missed-list">${missed.map(k => `<span>${F.short.format(parseKey(k))}</span>`).join('')}${partial.map(k => `<span style="background:var(--rose-soft)">${F.short.format(parseKey(k))} · ${Math.round(habitScore(k, hid) * 5)}/5</span>`).join('')}</div>
+    ${missed.length || partial.length ? `<div class="missed-list">${missed.map(k => `<span>${F.short.format(parseKey(k))}</span>`).join('')}${partial.map(k => `<span style="background:var(--rose-soft)">${F.short.format(parseKey(k))} · ${sunnahCount(k)}/5</span>`).join('')}</div>
     <p class="note" style="margin-top:8px">نعرضها بصدق لتساعد على ملاحظة النمط، لا للّوم 🤍 يمكن تعديل سجل أي يوم من صفحة التقويم.</p>` : `<p class="note" style="margin-top:8px">لا أيام فائتة في هذا الشهر حتى الآن 🌸</p>`}
   </details></section>`;
   view.innerHTML = html;
@@ -710,7 +723,7 @@ function renderCalendar() {
     let cls = '';
     if (k < start || k > t) cls = 'off';
     else {
-      const p = dayCount(k) / TOTAL_ITEMS;
+      const p = dayCount(k) / dayTarget(k);
       cls = p === 1 ? 'l4' : p >= 0.6 ? 'l3' : p >= 0.3 ? 'l2' : p > 0 ? 'l1' : (k < t ? 'miss' : '');
     }
     if (k === t) cls += ' today';
@@ -724,7 +737,7 @@ function renderCalendar() {
     <span><i style="background:#F1D9D4"></i>بداية</span>
     <span><i style="border:1.5px dashed #E8D6D0"></i>بلا إنجاز</span>
   </div>
-  <p class="note" style="margin-top:8px">النقاط الأربع: السنن · المواعين · القرآن · الترتيب. اضغط على أي يوم لعرض سجله أو تعديله.</p></section>`;
+  <p class="note" style="margin-top:8px">النقاط بالترتيب: السنن · المواعين · القرآن · الترتيب · الخطة المالية. اضغط على أي يوم لعرض سجله أو تعديله.</p></section>`;
 
   // ملخص الشهر
   const [y, m] = calMonth.split('-').map(Number);
@@ -733,7 +746,7 @@ function renderCalendar() {
     const k = `${y}-${pad(m)}-${pad(d)}`;
     if (k < start || k > t) continue;
     if (k === t && dayCount(k) === 0) continue;
-    n++; sum += dayCount(k) / TOTAL_ITEMS; if (dayCount(k) === TOTAL_ITEMS) full++;
+    n++; sum += dayCount(k) / dayTarget(k); if (dayCount(k) === dayTarget(k)) full++;
   }
   html += `<div class="grid2">
     <div class="stat sage"><b>${n ? Math.round(sum / n * 100) + '٪' : '—'}</b><span>متوسط الإنجاز هذا الشهر</span></div>
@@ -744,7 +757,7 @@ function renderCalendar() {
 function openDaySheet(k) {
   sheetDay = k;
   const d = parseKey(k);
-  openSheet(`<h2>${F.full.format(d)}</h2><p class="muted small" style="margin-bottom:12px">${hijri(d)} · <span data-sheet-count>${dayCount(k)} من ${TOTAL_ITEMS}</span></p>
+  openSheet(`<h2>${F.full.format(d)}</h2><p class="muted small" style="margin-bottom:12px">${hijri(d)} · <span data-sheet-count>${dayCount(k)} من ${dayTarget(k)}</span></p>
     ${habitCards(k)}
     <div class="btn-row"><button class="btn ghost" data-close-sheet>إغلاق</button><button class="btn" data-act="open-day" data-date="${k}">فتح في الرئيسية</button></div>`);
 }
@@ -809,7 +822,7 @@ function renderSettings() {
       sub = due ? `اليوم: ${F.time.format(due)}` : 'يحتاج تحديد الموقع';
       ctrl = `<span class="offset-wrap"><input class="inp" type="number" min="-30" max="120" step="5" value="${r.offset}" data-offset="${id}" aria-label="دقائق بعد الأذان"> د</span>`;
     } else {
-      sub = id === 'dishes' ? 'بعد الغداء' : id === 'quran' ? 'في الوقت المختار' : 'في المساء';
+      sub = { dishes: 'بعد الغداء', quran: 'في الوقت المختار', tidy: 'في المساء', finance: 'مراجعة يومية' }[id];
       ctrl = `<input class="inp" type="time" value="${r.time}" data-time="${id}" aria-label="وقت التذكير">`;
     }
     html += `<div class="set-row">
@@ -1025,14 +1038,15 @@ document.addEventListener('click', e => {
       tg.classList.remove('pop'); void tg.offsetWidth; tg.classList.add('pop');
       const r = tg.querySelector('.box').getBoundingClientRect();
       petals(r.left + r.width / 2, r.top + r.height / 2);
-      if (habit === 'sunnah' && sunnahCount(k) === 5) toast('اكتملت السنن الرواتب اليوم 🌙 ما شاء الله', true);
-      if (dayCount(k) === TOTAL_ITEMS && before < TOTAL_ITEMS) {
+      if (habit === 'sunnah' && sunnahCount(k) === SUNNAH_GOAL) toast('تحقق هدف السنن الرواتب اليوم 🌙 ما شاء الله', true);
+      if (habit === 'sunnah' && sunnahCount(k) === 5) toast('أُدّيت السنن الرواتب كلها اليوم 🌙 ما شاء الله', true);
+      if (dayCount(k) === dayTarget(k) && before < dayTarget(k)) {
         setTimeout(() => { petals(innerWidth / 2, innerHeight / 3, 40, 180); toast(pick(MSG.full, k + 'x'), true); }, 250);
       }
     }
     if (route()[0] === 'home' || route()[0] === '') refreshHome(k);
     if (sheetDay) {
-      const c = $('[data-sheet-count]'); if (c) c.textContent = `${dayCount(k)} من ${TOTAL_ITEMS}`;
+      const c = $('[data-sheet-count]'); if (c) c.textContent = `${dayCount(k)} من ${dayTarget(k)}`;
       if (route()[0] === 'calendar') { const y = scrollY; renderCalendar(); scrollTo(0, y); }
     }
     return;

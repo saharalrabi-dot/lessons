@@ -1,5 +1,5 @@
 /* عامل الخدمة: يجعل التطبيق يعمل دون اتصال ويعرض الإشعارات */
-const CACHE = 'rehlati-v1';
+const CACHE = 'rehlati-v2';
 const ASSETS = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
