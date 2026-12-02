@@ -2137,6 +2137,28 @@ linear-gradient(180deg,#FBF7EF,#F6EFE1)}
 .th-wave .terms.riddles .flip{min-height:9.6rem}
 .th-wave .terms.riddles .flip .q{font-size:.95em;line-height:1.6}
 /*<</th-wave>>*/
+
+/*<<et-real>>*/
+.th-et-hud .rtag{display:inline-block;background:#FF6B57;color:#fff;font-weight:800;font-size:.6em;padding:.05rem .6rem;border-radius:4px;margin-inline-start:.5rem;vertical-align:middle;font-family:var(--f-body)}
+.th-et-hud .rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%}
+.th-et-hud .rcard{background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.th-et-hud .rcard .ph{height:23vh;background:#0B2B33;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.th-et-hud .rcard .ph img{width:100%;height:100%;object-fit:cover}
+.th-et-hud .rcard .ph.contain img{object-fit:contain;background:#fff}
+.th-et-hud .rcard .ph .alt{color:#CFF3F5;font-weight:800;font-size:1.2em;padding:1rem;text-align:center}
+.th-et-hud .rcard .bd{padding:.6rem .9rem;line-height:1.6}
+.th-et-hud .rcard h3{margin:0;font-family:var(--f-display);font-size:1.2em;color:#0E9AA7}
+.th-et-hud .rcard h3 small{display:block;font-size:.7em;color:var(--muted)}
+.th-et-hud .rcard p{margin:.1rem 0 0;font-size:.95em;line-height:1.5}
+.th-et-hud .vid{width:min(100%,calc(62vh*16/9));aspect-ratio:16/9;align-self:center;border-radius:10px;overflow:hidden;border:3px solid #0B2B33;background:#0B2B33}
+.th-et-hud .vid iframe{width:100%;height:100%;border:0;display:block}
+.th-et-hud .vsrc{align-self:center;font-size:.9em;color:var(--muted);font-weight:700}
+.th-et-hud .rfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;width:100%}
+.th-et-hud .rfact{background:#fff;border:2px solid var(--line);border-top:8px solid #0E9AA7;border-radius:8px;padding:.8rem 1rem;text-align:center}
+.th-et-hud .rfact b{display:block;font-family:var(--f-display);font-size:2em;color:#FF6B57;line-height:1.3}
+.th-et-hud .rfact span{font-weight:700}
+.th-et-hud .rsrc{font-size:.85em;color:var(--muted)}
+/*<</et-real>>*/
 </script>
 <script type="text/plain" id="js">(function(){
 const STAGES={review:"مراجعة الدرس السابق",warm:"نشاط تمهيدي",goals:"العنوان والأهداف",learn:"الشرح",practice:"التطبيق العملي",close:"النشاط الختامي",task:"المهام والواجب"};
@@ -4089,7 +4111,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 ]<\/script>
 </main><footer class="bar"><div class="nav"><button class="btn" data-nav="prev">→ السابق</button><button class="btn" data-nav="next">التالي ←</button></div><span class="count"></span><span class="title"></span><div class="timer" hidden><span class="t">00:00</span><button class="iconbtn">ابدئي المؤقت</button></div><button class="iconbtn" data-fs>ملء الشاشة</button></footer></div></script>
 <script type="text/plain" id="t31"><div class="app calm th-et-hud"><header class="rail"><span class="course"><b>تقنية رقمية 1-1</b> • الوحدة الثالثة • الدرس الثالث: التقنيات الناشئة</span><nav class="stages"></nav></header><main class="deck"><div class="prog"><i></i></div>
-<section class="slide cover" data-stage="review" data-title="الغلاف">
+<section class="slide cover" data-stage="review" data-title="الغلاف" style="font-size:1.35em">
 <div class="cover-art"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نظارة واقع افتراضي"><g fill="none" stroke="#0B2B33" stroke-width="4" stroke-linejoin="round"><rect x="60" y="80" width="180" height="80" rx="22" fill="#fff"/><path d="M60 110 H30 M240 110 H270"/><path d="M135 160 q15 -18 30 0"/></g><rect x="78" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><rect x="160" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><g stroke="#FF6B57" stroke-width="4" fill="none"><path d="M20 20 h28 M20 20 v28 M280 20 h-28 M280 20 v28 M20 200 h28 M20 200 v-28 M280 200 h-28 M280 200 v-28"/></g><g fill="#FFC145"><circle cx="150" cy="40" r="9"/><circle cx="110" cy="52" r="5"/><circle cx="190" cy="52" r="5"/></g><g stroke="#0E9AA7" stroke-width="2" stroke-dasharray="4 5"><path d="M150 49 V80 M110 57 L120 80 M190 57 L180 80"/></g></svg></div>
 <h1>التقنيات الناشئة</h1>
 <div class="meta"><span>الوحدة الثالثة: التقنية والحياة</span><span>الدرس الثالث</span><span>الكتاب ص136–138</span></div>
@@ -4105,19 +4127,19 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="col"><h3>أفكر</h3><div class="ed" data-k="w31b" data-ph="فيمَ يُستخدم هذا الجهاز؟"></div></div>
 <div class="col"><h3>أتساءل</h3><div class="ed" data-k="w31c" data-ph="ما سؤالكِ عنه؟"></div></div></div></div>
 </section>
-<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: تنبؤ 2035" data-time="240">
+<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: تنبؤ 2035" data-time="240" style="font-size:0.97em">
 <h2>تنبؤ 2035<small>اكتبي مع زميلتكِ تقنية تتوقعان أنها ستغيّر حياتنا، ثم نقارن بعناوين الدرس</small></h2>
 <div class="kwl" style="grid-template-columns:1fr 1fr">
 <div class="col"><h3>توقعات الثنائيات</h3><div class="ed" data-k="w31d" data-ph="تقنية ستغيّر حياتنا..."></div></div>
 <div class="col"><h3>توقعات أخرى</h3><div class="ed" data-k="w31e" data-ph="..."></div></div></div><div class="hrow"><button class="btn" data-reveal="r31h" data-l1="عناوين الدرس في الكتاب" data-l2="إخفاء">عناوين الدرس في الكتاب</button><div class="answer" id="r31h" hidden><div class="heads"><span>الواقع الافتراضي</span><span>الواقع المعزز</span><span>الحوسبة السحابية</span><span>إنترنت الأشياء</span><span>التقنيات القابلة للارتداء</span><span>الدفع باستخدام الأجهزة المحمولة</span><span>الاتصالات الخلوية فائقة السرعة</span><span>تخزين البيانات</span><span>الحوسبة الكمية</span><span>الطباعة ثلاثية الأبعاد</span><span>تقنيات العرض الجديدة</span></div></div></div>
 </section>
-<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة">
+<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة" style="font-size:1.05em">
 <span class="note">الوحدة الثالثة • الدرس الثالث</span>
 <h1 class="lesson-title">التقنيات الناشئة</h1>
 <h2 style="font-size:1.3em">أهداف الحصة</h2>
 <ol class="goals"><li><span>تعريف الواقع الافتراضي والواقع المختلط والواقع المعزز.</span></li><li><span>توضيح تقنية نظارة مايكروسوفت هولولنز (<b dir="ltr">HoloLens</b>).</span></li><li><span>تعريف الحوسبة السحابية وبيان مزاياها.</span></li><li><span>توضيح كيف غيّرت الحوسبة السحابية بيئة تقنية المعلومات ومخاطرها الأمنية الرئيسة.</span></li></ol>
 </section>
-<section class="slide" data-stage="learn" data-title="التقنيات الناشئة">
+<section class="slide" data-stage="learn" data-title="التقنيات الناشئة" style="font-size:1.35em">
 <h2>التقنيات الناشئة</h2>
 <p class="lead2" style="font-size:1.4em">لقد غيرت التقنية الطريقة التي نعيش بها، وأصبحنا نسمع عن الابتكارات الرقمية التي تعتمد على التقنيات المتقدمة بشكلٍ يومي. يُطلق على هذه الابتكارات اسم <b>"التقنيات الناشئة"</b>، والتي من المتوقع أنها ستعزز من العملية التعليمية التفاعلية وستغير من بيئة الأعمال والمجتمع بشكل جوهري.</p>
 </section>
@@ -4125,18 +4147,33 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>الواقع الافتراضي</h2>
 <div class="split"><div class="txt"><p class="lead2"><b>الواقع الافتراضي</b> (<b dir="ltr">Virtual Reality - VR</b>) هو واقع محوسب يحاكي بيئة حقيقية ويسمح للمستخدم التفاعل معه في عالم افتراضي. يتم استخدام مصطلح الواقع الافتراضي لجميع التجارب التي يمكن إنشاؤها بالمحاكاة الرقمية بشكل كامل، أما تلك التجارب التي يتم إنشاؤها بمزيج من المحتوى الرقمي والعالم الحقيقي فيُطلق عليه اسم <b>الواقع المختلط</b> (<b dir="ltr">Mixed Reality - MR</b>).</p><div class="note-box">تتفاوت تكلفة أجهزة الواقع الافتراضي بحسب دقة وجودة العرض، بالإضافة إلى مستوى الانغمار في العالم الافتراضي.</div></div><div class="art"><figure class="bookfig"><img src="img/et-vr.webp" alt="نظارة الواقع الافتراضي"><figcaption>من الكتاب ص136</figcaption></figure></div></div>
 </section>
+<section class="slide" data-stage="learn" data-title="من الواقع: نظارات اليوم" style="font-size:0.97em">
+<h2>نظارات من الواقع<span class="rtag">من الواقع</span></h2>
+<div class="rcards">
+<div class="rcard"><div class="ph"><img src="https://about.fb.com/wp-content/uploads/2023/09/03_Comfort.png?resize=960%2C720" alt="نظارة ميتا كويست 3" onerror="this.parentNode.innerHTML='&lt;div class=&quot;alt&quot;&gt;'+this.alt+'&lt;/div&gt;'" referrerpolicy="no-referrer" loading="lazy"></div><div class="bd"><h3>ميتا كويست 3<small dir="ltr">Meta Quest 3</small></h3><p>نظارة واقع افتراضي ومختلط، تنتقل بنقرتين بين عالم افتراضي كامل وعناصر افتراضية داخل غرفتك.</p></div></div>
+<div class="rcard"><div class="ph contain"><img src="https://images.ctfassets.net/o1znirz7lzo4/2McB2LNo526D1eHfxqAJQq/d474131f1115255b908c5bcf5c0b2309/Spectacles_Black_BG.png?q=60&amp;h=600" alt="نظارة سناب سبيكتكلز" onerror="this.parentNode.innerHTML='&lt;div class=&quot;alt&quot;&gt;'+this.alt+'&lt;/div&gt;'" referrerpolicy="no-referrer" loading="lazy"></div><div class="bd"><h3>سناب سبيكتكلز<small dir="ltr">Snap Spectacles</small></h3><p>نظارة واقع معزز شفافة، ترين من خلالها العالم الحقيقي وتظهر فوقه عناصر رقمية.</p></div></div>
+<div class="rcard"><div class="ph"><img src="https://img.global.news.samsung.com/global/wp-content/uploads/2025/10/22101149/Samsung-Mobile-Galaxy-XR-Multimodal-AI-Android-XR-Opening-New-Worlds_Thumb932.jpg" alt="نظارة سامسونج جالكسي XR" onerror="this.parentNode.innerHTML='&lt;div class=&quot;alt&quot;&gt;'+this.alt+'&lt;/div&gt;'" referrerpolicy="no-referrer" loading="lazy"></div><div class="bd"><h3>سامسونج جالكسي XR<small dir="ltr">Samsung Galaxy XR</small></h3><p>نظارة واقع مختلط أُطلقت في أكتوبر 2025، تتتبع حركة الرأس واليدين والعينين.</p></div></div>
+</div>
+<div class="hrow"><button class="btn" data-reveal="rq31" data-l1="أي نظارة تمثل الواقع المعزز؟" data-l2="إخفاء">أي نظارة تمثل الواقع المعزز؟</button><div class="answer" id="rq31" hidden>سناب سبيكتكلز: نرى من خلالها البيئة الحقيقية وتُضاف إليها عناصر رقمية.</div></div>
+</section>
+<section class="slide" data-stage="learn" data-title="فيديو: كيف تعمل نظارات الواقع الافتراضي؟" style="font-size:1.35em">
+<h2>كيف تعمل نظارات الواقع الافتراضي؟<span class="rtag">فيديو</span></h2>
+<div class="vid"><iframe src="https://www.youtube.com/embed/b-TxsCrZdOg?rel=0" title="تعرف على آلية عمل نظارات الواقع الافتراضي" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="vsrc">قناة سماعة تك • <a href="https://www.youtube.com/watch?v=b-TxsCrZdOg" target="_blank" rel="noopener">فتح الفيديو في يوتيوب</a></div>
+</section>
+
 <section class="slide" data-stage="learn" data-title="الواقع المعزز">
 <h2>الواقع المعزز</h2>
 <p class="lead2" style="font-size:1.2em"><b>الواقع المعزز</b>: تقنية تعتمد على جلب العناصر المصممة بجهاز الحاسب، ودمجها مع البيئة الواقعية، بهدف تعزيز الواقع بهذه العناصر.</p>
 <p class="lead2">تواجه تقنية <b>الواقع المعزز</b> (<b dir="ltr">Augmented Reality - AR</b>) العديد من المشاكل، كتلك التي واجهتها نظارات جوجل للواقع المعزز والتي تمثلت في ردود الفعل السلبية من قِبل الأشخاص بسبب مشاكل الخصوصية. تعتبر المشاكل التقنية المتعلقة بالحصول على صورة جيدة، وتجنب التشتت، والعمل في ظروف الإضاءة المختلفة، والقدرة على تمييز الأشياء والأشخاص من العوائق التي تواجه تقنية الواقع المعزز.</p>
 <div class="note-box">لا تقتصر تطبيقات الواقع المعزز على الألعاب والترفيه. بل تستخدم أيضًا في التعلم القائم على المحاكاة، وفي المجال الطبي كالتدريب على الجراحات المختلفة وحديثًا في إجراء العمليات، حيث يقوم الجراحون باستخدام تراكيب الصور الافتراضية عند القيام بالجراحة.</div>
 </section>
-<section class="slide" data-stage="learn" data-title="تقنية نظارة مايكروسوفت هولولنز">
+<section class="slide" data-stage="learn" data-title="تقنية نظارة مايكروسوفت هولولنز" style="font-size:1.10em">
 <h2>تقنية نظارة مايكروسوفت هولولنز (<b dir="ltr">HoloLens</b>)</h2>
 <p class="lead2" style="font-size:1.2em">تقنية هولولنز (<b dir="ltr">HoloLens</b>) هي شكل محسَّن من الواقع المعزز، يتميز باحتواء النظارة على نظام جهاز حاسب تشغيلي، مما يمنحها إمكانية إجراء العمليات الحسابية المعقدة والعرض ثلاثي الأبعاد للصور دون الحاجة إلى الاتصال بجهاز الحاسب. تسمح الشاشة الشفافة لنظارة الرأس بتراكب العناصر الرقمية على عناصر العالم الحقيقي، وذلك بدلًا من وضعها داخل عالم افتراضي كما في نظارات الواقع الافتراضي.</p>
 <div class="note-box">يعتبر التحكم بالمركبة الاستطلاعية على سطح كوكب المريخ أحد أكثر استخدامات هولولنز (<b dir="ltr">HoloLens</b>) تميزًا، حيث ستوفر هولولنز لموظفي وكالة الفضاء الأمريكية (ناسا) القدرة على التجوال ووضع علامات افتراضية على تضاريس كوكب المريخ والعمل كما لو كانوا على الكوكب في الواقع.</div>
 </section>
-<section class="slide" data-stage="learn" data-title="هولولنز والواقع الافتراضي">
+<section class="slide" data-stage="learn" data-title="هولولنز والواقع الافتراضي" style="font-size:0.93em">
 <h2>هولولنز مقارنة بالواقع الافتراضي</h2>
 <ul class="blist"><li>بعبارة أخرى، باستخدام تقنية هولولنز، يحافظ الواقع المعزز على العناصر الأساسية للبيئة (على سبيل المثال جدران غرفتك الفارغة) وينتج مشاريع تحتوي على بعض العناصر الرقمية (على سبيل المثال التمثيل الرقمي لبعض الأثاث الذي ترغب بوضعه داخل غرفتك الفارغة). من ناحية أخرى، في مثال الواقع الافتراضي، سيتم إنشاء / عرض غرفة من الصفر لتحتوي على أثاث.</li>
 <li>عند استخدام هولولنز (<b dir="ltr">HoloLens</b>) على سبيل المثال: يمكن للمستخدم الحركة بحريّة في أنحاء الغرفة للحصول على تجربة افتراضية مثيرة، على العكس من نظارات الواقع الافتراضي الأخرى التي تتيح التنقل في البيئة الافتراضية باستخدام جهاز التحكم اليدوي.</li>
@@ -4148,7 +4185,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="bins three"><div class="bin" data-bin="vr"><h3 style="color:var(--sky)">الواقع الافتراضي</h3></div><div class="bin" data-bin="mr"><h3 style="color:#B07B00">الواقع المختلط</h3></div><div class="bin" data-bin="ar"><h3 style="color:var(--berry)">الواقع المعزز</h3></div></div>
 <p style="margin:0">العبارات الموزعة: <span class="score"></span></p></div>
 </section>
-<section class="slide" data-stage="learn" data-title="الحوسبة السحابية">
+<section class="slide" data-stage="learn" data-title="الحوسبة السحابية" style="font-size:1.15em">
 <h2>الحوسبة السحابية</h2>
 <div class="split"><div class="txt"><p class="lead2">يشير مصطلح <b>"الحوسبة السحابية"</b> (<b dir="ltr">Cloud Computing</b>) إلى توفير موارد تقنية المعلومات حسب الطلب عبر الإنترنت، وتمثل الموارد: التطبيقات، وتخزين البيانات، والخوادم المادية أو الافتراضية، وأدوات التطوير، وإمكانيات الشبكات، وما إلى ذلك، هذه الموارد مُستضافة في مركز بيانات بعيد يديره مزود خدمات عبر الإنترنت.</p></div><div class="art"><figure class="bookfig"><img src="img/et-cloud.webp" alt="الحوسبة السحابية"><figcaption>من الكتاب ص137</figcaption></figure></div></div>
 </section>
@@ -4156,15 +4193,15 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>الحوسبة السحابية: مزاياها</h2>
 <ul class="blist"><li>تعد الحوسبة السحابية خيارًا شائعًا للأشخاص والشركات؛ لأنها توفر ابتكارًا أسرع وموارد مرنة. تشمل مزاياها أيضًا توفير التكاليف وزيادة الإنتاجية والسرعة والكفاءة والأداء والأمان.</li><li>أصبحت الأجهزة الشخصية وأجهزة الحاسب المحمولة والأجهزة اللوحية والهواتف الذكية أكثر قدرة على معالجة البيانات والقيام بالمهام المختلفة، مما استدعى الحاجة إلى تطوير تجربة المستخدم لتعمل بشكلٍ سلس على هذه الأجهزة المتعددة.</li><li>يمكن تعريف <b>تجربة المستخدم</b> على أنها تفاعل سلس بين التقنية والإنسان يمكن توفيره من حيث سهولة الاستخدام والجودة المتصورة.</li></ul>
 </section>
-<section class="slide" data-stage="learn" data-title="التخزين السحابي">
+<section class="slide" data-stage="learn" data-title="التخزين السحابي" style="font-size:1.20em">
 <h2>الحوسبة السحابية: البيانات على أجهزة متعددة</h2>
 <p class="lead2" style="font-size:1.3em">لم يعد التركيز ينصبُّ فقط على الأنظمة الأساسية والتطبيقات، ولكن على البيانات والمعلومات التي يجب الوصول إليها بطرق مختلفة أيضًا. على سبيل المثال: استخدام عدة أجهزة خلال حياتنا اليومية كجهاز الحاسب والجهاز اللوحي والهاتف الذكي، وصارت البيانات تُخزّن على تطبيقات التخزين السحابي المختلفة مثل دروب بوكس (<b dir="ltr">Dropbox</b>)، ومايكروسوفت ون درايف (<b dir="ltr">Microsoft OneDrive</b>)، وأبل آي كلاود (<b dir="ltr">Apple iCloud</b>)، وجوجل درايف (<b dir="ltr">Google Drive</b>). وتشير التقديرات في عام 2020 إلى وجود ثلاثين مليار جهاز متصل بالإنترنت حول العالم.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="كيف غيّرت الحوسبة السحابية بيئة تقنية المعلومات؟">
+<section class="slide" data-stage="learn" data-title="كيف غيّرت الحوسبة السحابية بيئة تقنية المعلومات؟" style="font-size:1.05em">
 <h2>كيف غيّرت الحوسبة السحابية بيئة تقنية المعلومات؟</h2>
 <ul class="ilist t"><li>زيادة الأمان، فالحوسبة السحابية تُعدُّ أكثر أمنًا من الأنظمة التقليدية.</li><li>النسخ الاحتياطي الدائم، مما يتيح استعادة البيانات واستمرار الأعمال بشكل أسرع وأكثر فعالية.</li><li>القدرة على الحصول على البيانات من مختلف الأجهزة ومنصات المستخدم النهائية.</li><li>تتيح بعض الحلول السحابية للتطبيقات إنشاء نسخة من البيانات على جهاز الحاسب ومزامنتها بشكل مستمر عند الاتصال بالإنترنت.</li></ul>
 </section>
-<section class="slide" data-stage="learn" data-title="المخاطر الأمنية الرئيسة للحوسبة السحابية">
+<section class="slide" data-stage="learn" data-title="المخاطر الأمنية الرئيسة للحوسبة السحابية" style="font-size:0.94em">
 <h2>المخاطر الأمنية الرئيسة للحوسبة السحابية</h2>
 <table class="rtab"><tr><th>الخطر</th><th>الوصف</th></tr><tr><td>فقدان البيانات</td><td>إذا تم اختراق أمان الخدمة السحابية، فمن المحتمل أن يتمكن المتسللون من الوصول إلى الملفات.</td></tr><tr><td>البرمجيات الضارة</td><td>هناك كمية كبيرة من البيانات المخزنة على السحابة التي تتطلب اتصالًا بالإنترنت لتخزينها. لذلك من المحتمل لأيّ شخص يستخدم الخدمات السحابية التعرُّض لخطر الهجمات الإلكترونية.</td></tr><tr><td>الوصول غير القانوني</td><td>يسهل الوصول إلى البيانات على نطاق واسع من خلال الحوسبة السحابية. على سبيل المثال، يمكن سرقة أسماء المستخدمين وكلمات المرور، وسرقة البيانات من السحابة. وتعد المصادقة الثنائية (<b dir="ltr">two-factor authentication</b>) أداة مفيدة لمنع مثل هذه التسريبات لأنها تتطلب استخدام رمز تحقق يتم إرساله إلى هاتف المستخدم.</td></tr></table>
 </section>
@@ -4173,7 +4210,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="match"><div class="col a"><button class="chip" data-k="1">فقدان البيانات</button><button class="chip" data-k="2">البرمجيات الضارة</button><button class="chip" data-k="3">الوصول غير القانوني</button><button class="chip" data-k="4">المصادقة الثنائية</button></div>
 <div class="col b"><button class="chip" data-k="3">سُرقت أسماء المستخدمين وكلمات المرور، ثم سُرقت البيانات من السحابة.</button><button class="chip" data-k="4">رمز تحقق يُرسل إلى هاتف المستخدم لمنع التسريبات.</button><button class="chip" data-k="1">اختُرق أمان الخدمة السحابية، فتمكّن المتسللون من الوصول إلى الملفات.</button><button class="chip" data-k="2">بيانات كثيرة مخزنة على السحابة تتطلب اتصالًا بالإنترنت، فتعرّض صاحبها لهجمات إلكترونية.</button></div></div>
 </section>
-<section class="slide" data-stage="close" data-title="بطاقة الخروج 3-2-1" data-time="240">
+<section class="slide" data-stage="close" data-title="بطاقة الخروج 3-2-1" data-time="240" style="font-size:1.35em">
 <h2>بطاقة الخروج 3-2-1<small>اكتبي إجاباتكِ في كل عمود</small></h2>
 <div class="kwl">
 <div class="col"><h3>3 تقنيات تعرفتِ عليها اليوم</h3><div class="ed" data-k="x31a" data-ph="مثال: الواقع المعزز..."></div></div>
@@ -4256,12 +4293,12 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 ]<\/script>
 </main><footer class="bar"><div class="nav"><button class="btn" data-nav="prev">→ السابق</button><button class="btn" data-nav="next">التالي ←</button></div><span class="count"></span><span class="title"></span><div class="timer" hidden><span class="t">00:00</span><button class="iconbtn">ابدئي المؤقت</button></div><button class="iconbtn" data-fs>ملء الشاشة</button></footer></div></script>
 <script type="text/plain" id="t32"><div class="app calm th-et-hud"><header class="rail"><span class="course"><b>تقنية رقمية 1-1</b> • الوحدة الثالثة • الدرس الثالث: التقنيات الناشئة</span><nav class="stages"></nav></header><main class="deck"><div class="prog"><i></i></div>
-<section class="slide cover" data-stage="review" data-title="الغلاف">
+<section class="slide cover" data-stage="review" data-title="الغلاف" style="font-size:1.35em">
 <div class="cover-art"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نظارة واقع افتراضي"><g fill="none" stroke="#0B2B33" stroke-width="4" stroke-linejoin="round"><rect x="60" y="80" width="180" height="80" rx="22" fill="#fff"/><path d="M60 110 H30 M240 110 H270"/><path d="M135 160 q15 -18 30 0"/></g><rect x="78" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><rect x="160" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><g stroke="#FF6B57" stroke-width="4" fill="none"><path d="M20 20 h28 M20 20 v28 M280 20 h-28 M280 20 v28 M20 200 h28 M20 200 v-28 M280 200 h-28 M280 200 v-28"/></g><g fill="#FFC145"><circle cx="150" cy="40" r="9"/><circle cx="110" cy="52" r="5"/><circle cx="190" cy="52" r="5"/></g><g stroke="#0E9AA7" stroke-width="2" stroke-dasharray="4 5"><path d="M150 49 V80 M110 57 L120 80 M190 57 L180 80"/></g></svg></div>
 <h1>التقنيات الناشئة</h1>
 <div class="meta"><span>الوحدة الثالثة: التقنية والحياة</span><span>الدرس الثالث</span><span>الكتاب ص138–140</span></div>
 </section>
-<section class="slide" data-stage="review" data-title="مراجعة: اربطي المصطلح بالصورة" data-time="240">
+<section class="slide" data-stage="review" data-title="مراجعة: اربطي المصطلح بالصورة" data-time="240" style="font-size:1.25em">
 <h2>اربطي المصطلح بالصورة<small>اضغطي على المصطلح ثم على الصورة المناسبة • المطابقات الصحيحة: <span class="score">0 / 4</span></small></h2>
 <div class="match imgmatch"><div class="col a"><button class="chip" data-k="1">الواقع الافتراضي</button><button class="chip" data-k="2">الحوسبة السحابية</button><button class="chip" data-k="3">الواقع المعزز</button><button class="chip" data-k="4">هولولنز (<b dir="ltr">HoloLens</b>)</button></div>
 <div class="col b"><button class="chip" data-k="3" aria-label="صورة 1"><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="هاتف يعرض كرسيًا رقميًا فوق أرضية حقيقية"><path d="M0 120 H200" stroke="#0B2B33" stroke-width="3"/><path d="M10 135 H190" stroke="#BFE3E4" stroke-width="3"/><rect x="58" y="10" width="84" height="130" rx="12" fill="#fff" stroke="#0B2B33" stroke-width="4"/><g stroke="#0E9AA7" stroke-width="4" fill="#D8F1F2"><rect x="80" y="62" width="40" height="10"/><path d="M84 72 V102 M116 72 V102 M84 62 V40 H116 V62"/></g><g stroke="#FF6B57" stroke-width="3" fill="none"><path d="M70 30 h10 M70 30 v10 M130 30 h-10 M130 30 v10 M70 112 h10 M70 112 v-10 M130 112 h-10 M130 112 v-10"/></g></svg></button><button class="chip" data-k="2" aria-label="صورة 2"><img src="img/et-cloud.webp" alt="صورة 2"></button><button class="chip" data-k="4" aria-label="صورة 3"><svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نظارة رأس شفافة تضع عنصرًا رقميًا في الغرفة"><path d="M20 140 V40 H180 V140" fill="none" stroke="#BFE3E4" stroke-width="3"/><circle cx="62" cy="80" r="26" fill="#fff" stroke="#0B2B33" stroke-width="4"/><path d="M40 72 h50 v18 h-50 z" fill="#D8F1F2" fill-opacity=".8" stroke="#0E9AA7" stroke-width="4"/><path d="M50 106 q12 30 24 0" fill="none" stroke="#0B2B33" stroke-width="4"/><g stroke="#FF6B57" stroke-width="3" stroke-dasharray="4 4"><path d="M92 80 L130 70"/></g><g fill="#FFC145" stroke="#0B2B33" stroke-width="3"><path d="M132 60 l20 -10 l20 10 l-20 10 z"/><path d="M132 60 v24 l20 10 v-24 z"/><path d="M172 60 v24 l-20 10 v-24 z" fill="#FF6B57"/></g></svg></button><button class="chip" data-k="1" aria-label="صورة 4"><img src="img/et-vr.webp" alt="صورة 4"></button></div></div>
@@ -4284,36 +4321,52 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2 style="font-size:1.3em">أهداف الحصة</h2>
 <ol class="goals"><li><span>تعريف إنترنت الأشياء وذكر أمثلة عليه.</span></li><li><span>وصف التقنيات القابلة للارتداء وبيان سلبيات استخدامها.</span></li><li><span>توضيح الدفع باستخدام الأجهزة المحمولة.</span></li><li><span>المقارنة بين تقنيتي الجيل الرابع (<b dir="ltr">4G</b>) والجيل الخامس (<b dir="ltr">5G</b>).</span></li><li><span>بيان تطور تخزين البيانات ومضاعفات البايت.</span></li></ol>
 </section>
-<section class="slide" data-stage="learn" data-title="إنترنت الأشياء">
+<section class="slide" data-stage="learn" data-title="إنترنت الأشياء" style="font-size:1.05em">
 <h2>إنترنت الأشياء</h2>
 <div class="split"><div class="txt"><p class="lead2">تخيّل أن جميع الأشياء والأجهزة من حولك تتصل ببعضها عبر الإنترنت. على سبيل المثال: يمكن للسيارات أن تتواصل فيما بينها وتتبادل المعلومات لتجنب الازدحام المروري والحوادث.</p><p class="lead2"><b>إنترنت الأشياء</b> (<b dir="ltr">Internet of Things, IoT</b>) هي شبكة من الأجهزة المادية والمركبات والأجهزة المنزلية وغيرها من الأشياء التي تحتوي على إلكترونيات وبرامج ومستشعرات وطرق اتصال تمكنها من التواصل عبر البنية التحتية لشبكة الإنترنت.</p></div><div class="art"><figure class="bookfig"><img src="img/et-iot.webp" alt="إنترنت الأشياء"><figcaption>من الكتاب ص138</figcaption></figure></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="أمثلة إنترنت الأشياء">
+<section class="slide" data-stage="learn" data-title="أمثلة إنترنت الأشياء" style="font-size:1.35em">
 <h2>إنترنت الأشياء: أمثلة</h2>
 <p class="lead2" style="font-size:1.35em">ومن أمثلة إنترنت الأشياء: أنظمة التشغيل الآلي للمنزل التي تتحكم في الأجهزة الإلكترونية والأجهزة المنزلية من خلال جهاز واحد (هاتف ذكي) من مسافة عبر شبكة لاسلكية، إلخ. وكذلك من أمثلة استخدام إنترنت الأشياء تلك التقنيات القابلة للارتداء.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="التقنيات القابلة للارتداء">
+<section class="slide" data-stage="learn" data-title="فيديو: بيت المستقبل مع الشقيري" style="font-size:1.35em">
+<h2>بيت المستقبل<span class="rtag">من الواقع</span><small>أحمد الشقيري في «بيت المستقبل»: كيف تتصل أجهزة المنزل ببعضها عبر الإنترنت؟</small></h2>
+<div class="vid"><iframe src="https://www.youtube.com/embed/pRdYtwURBag?rel=0" title="الشقيري في بيت المستقبل" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="vsrc">من برنامج «إحسان من المستقبل» مع أحمد الشقيري – قناة MBC1 • <a href="https://www.youtube.com/watch?v=pRdYtwURBag" target="_blank" rel="noopener">فتح الفيديو في يوتيوب</a></div>
+</section>
+<section class="slide" data-stage="learn" data-title="من الواقع في المملكة: العدادات الذكية">
+<h2>العدادات الذكية في المملكة<span class="rtag">من الواقع</span><small>مثال على إنترنت الأشياء في كل بيت سعودي</small></h2>
+<div class="rfacts">
+<div class="rfact"><b>+10 ملايين</b><span>عداد كهرباء ذكي ركّبتها الشركة السعودية للكهرباء</span></div>
+<div class="rfact"><b>13 شهرًا</b><span>مدة استبدال العدادات القديمة في جميع مناطق المملكة</span></div>
+<div class="rfact"><b>لحظيًا</b><span>متابعة استهلاك الكهرباء من تطبيق الهاتف</span></div>
+</div>
+<p class="lead2">يرسل العداد الذكي قراءة الاستهلاك عبر شبكة اتصالات دون تدخل بشري، ويصدر الفاتورة آليًا، فيتواصل جهاز في منزلكِ مع أنظمة الشركة عبر الشبكة.</p>
+<div class="hrow"><button class="btn" data-reveal="rq32" data-l1="لماذا يُعد العداد الذكي من إنترنت الأشياء؟" data-l2="إخفاء">لماذا يُعد العداد الذكي من إنترنت الأشياء؟</button><div class="answer" id="rq32" hidden>لأنه جهاز مادي مزوّد بإلكترونيات وبرمجيات واتصال يمكّنه من إرسال البيانات وتبادلها عبر الشبكة.</div></div>
+</section>
+
+<section class="slide" data-stage="learn" data-title="التقنيات القابلة للارتداء" style="font-size:1.15em">
 <h2>التقنيات القابلة للارتداء (<b dir="ltr">Wearable Technologies</b>)</h2>
 <ul class="blist"><li>تُعدُّ الساعات الذكية وأجهزة تتبع اللياقة البدنية والأنشطة النوعان الرئيسان للأجهزة القابلة للارتداء، وهي ببساطة أجهزة يمكنك ارتداؤها وتكون متصلة بالإنترنت وبأجهزة الهواتف الذكية والحواسيب.</li><li>تُعدُّ أجهزة التتبع والخرائط وتلك الخاصة بالرعاية الصحية مفيدة في تطبيقات معينة، وقد أصبح العالم على موعدٍ مع جيلٍ جديد من الأجهزة القابلة للارتداء على شكل نظارات ومجوهرات وملابس ذكية تدمج ما بين الأناقة والتقنية المتقدمة.</li></ul>
 </section>
-<section class="slide" data-stage="learn" data-title="ماذا تقدم الأجهزة القابلة للارتداء؟">
+<section class="slide" data-stage="learn" data-title="ماذا تقدم الأجهزة القابلة للارتداء؟" style="font-size:1.15em">
 <h2>التقنيات القابلة للارتداء: ماذا تقدم؟</h2>
 <p class="lead2" style="font-size:1.35em">تُقدِّم بعض الأجهزة القابلة للارتداء كالساعات الذكية المعلومات على شاشاتها. وتتضمن تلك المعلومات الرسائل والإشعارات ومعلومات الطقس وآخر الأخبار. تقوم هذه الأجهزة بجمع وتخزين المعلومات الخاصة بالشخص الذي يرتديها، مثل اللياقة البدنية والحركة والمشي وسرعة النبض. وتعمل بعض هذه الأجهزة بشكلٍ مستقلٍ عن جهاز الحاسب، ولكن أغلبها يتيح المزامنة مع جهاز الحاسب أو الأجهزة الذكية الأخرى من خلال البلوتوث أو الشبكة اللاسلكية.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="سلبيات استخدام التقنيات القابلة للارتداء">
+<section class="slide" data-stage="learn" data-title="سلبيات استخدام التقنيات القابلة للارتداء" style="font-size:1.15em">
 <h2>سلبيات استخدام التقنيات القابلة للارتداء</h2>
 <ul class="ilist"><li>مشكلات تتعلق بالخصوصية، كالتقاط معلومات تتعلق بالحياة الشخصية للأشخاص المحيطين بك.</li><li>إمكانية اختراق الحماية وتسريب بياناتك عن طريق الوصول إلى هذه الأجهزة عن بُعد.</li><li>التعرض المستمر للموجات الكهرومغناطيسية، والتي لم يثبت ضررها على المدى القصير، ولكن لا تتوفر بيانات حول تأثيراتها على المدى البعيد.</li></ul>
 </section>
-<section class="slide" data-stage="learn" data-title="أمن إنترنت الأشياء">
+<section class="slide" data-stage="learn" data-title="أمن إنترنت الأشياء" style="font-size:1.20em">
 <h2>إنترنت الأشياء: مخاوف أمنية</h2>
 <p class="lead2" style="font-size:1.35em">رغم الميزات العديدة لإنترنت الأشياء، إلا أن هناك مخاوف أمنية كبيرة بأن التطور المتسارع في إنترنت الأشياء يتم دون مراعاة للتهديدات الأمنية المحيطة. كذلك للقوانين والقواعد التنظيمية الضرورية لهذه التقنية. تتشابه معظم مشكلات الأمان مع تلك المتعلقة بالخوادم وأنواع الحواسيب الأخرى، إلا أن جدران الحماية وأنظمة مكافحة البرامج الضارة المستخدمة لحماية الخوادم قد لا تناسب أجهزة إنترنت الأشياء الأصغر حجمًا.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="نشاط: شبكة الأشياء" data-time="240">
+<section class="slide" data-stage="learn" data-title="نشاط: شبكة الأشياء" data-time="240" style="font-size:0.92em">
 <h2>شبكة الأشياء<small>اضغطي على الجهاز ثم على ما يقوم به • المطابقات الصحيحة: <span class="score">0 / 5</span></small></h2>
 <div class="match tight"><div class="col a"><button class="chip" data-k="1">السيارات</button><button class="chip" data-k="2">أنظمة التشغيل الآلي للمنزل</button><button class="chip" data-k="3">الساعات الذكية</button><button class="chip" data-k="4">أجهزة تتبع اللياقة البدنية</button><button class="chip" data-k="5">الجيل الجديد من الأجهزة القابلة للارتداء</button></div>
 <div class="col b"><button class="chip" data-k="4">تجمع وتخزن معلومات من يرتديها مثل الحركة والمشي وسرعة النبض.</button><button class="chip" data-k="1">تتواصل فيما بينها وتتبادل المعلومات لتجنب الازدحام المروري والحوادث.</button><button class="chip" data-k="5">نظارات ومجوهرات وملابس ذكية تدمج ما بين الأناقة والتقنية المتقدمة.</button><button class="chip" data-k="3">تقدم على شاشاتها الرسائل والإشعارات ومعلومات الطقس وآخر الأخبار.</button><button class="chip" data-k="2">تتحكم في الأجهزة المنزلية من خلال هاتف ذكي من مسافة عبر شبكة لاسلكية.</button></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="الدفع باستخدام الأجهزة المحمولة">
+<section class="slide" data-stage="learn" data-title="الدفع باستخدام الأجهزة المحمولة" style="font-size:1.05em">
 <h2>الدفع باستخدام الأجهزة المحمولة</h2>
 <p class="lead2" style="font-size:1.3em">أصبح من الممكن الدفع في المحلات التجارية عبر الأجهزة المحمولة، سواء بالهواتف الذكية أو الأجهزة القابلة للارتداء مثل الساعات الذكية وأساور المعصم. وقد قدمت شركة بطاقات الائتمان فيزا (<b dir="ltr">VISA</b>) سوار معصم يمكن استخدامه كبطاقة مصرفية تعمل باللمس (تقنية قابلة للارتداء). تقوم العديد من الشركات بتطوير أساور وأجهزة أخرى قابلة للارتداء تتميز بالأناقة والخفة. تستخدم جميع هذه الأجهزة تقنية يطلق عليها <b>اتصال المجال القريب</b> إن اف سي (<b dir="ltr">NFC</b>)، والتي تتيح لجهازين قريبين جدًا من بعضهما تبادل البيانات مثل معلومات الدفع من خلال شرائح <b dir="ltr">NFC</b> المدمجة في كلا الجهازين، وكذلك يتم تقديم المعلومات الشخصية الأخرى اللازمة لإتمام عملية الشراء.</p>
 </section>
@@ -4321,7 +4374,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>الاتصالات الخلوية فائقة السرعة</h2>
 <p class="lead2" style="font-size:1.2em">لقد أحدثت تقنية الاتصالات من الجيل الرابع (<b dir="ltr">4G</b>) والجيل الخامس (<b dir="ltr">5G</b>) تحولًا في عالم الترفيه والأعمال والطب.</p><div class="two"><div class="panel"><h3 dir="ltr" style="text-align:right">4G</h3><p>4G هو اختصار لتقنية الاتصالات من الجيل الرابع، والتي تعد أساس اتصالات النطاق العريض المتنقل. يتم تحديد معيار 4G الخلوي اللاسلكي في سرعات البيانات من قبل الاتحاد الدولي للاتصالات (<b dir="ltr">ITU</b>) ويتم ضبطه بسرعات تصل إلى 100 ميجابت في الثانية.</p></div><div class="panel" style="border-top-color:#FF6B57"><h3 dir="ltr" style="text-align:right">5G</h3><p>5G هو التطور التالي لتقنية شبكة الهاتف المحمول ويقدم وعدًا بزيادة عرض النطاق الترددي بسرعات قصوى تصل إلى 20 جيجابت في الثانية. بالإضافة إلى النطاق الترددي، فإن المزايا الأخرى التي تقدمها 5G هي: زمن وصول أقل، وازدحام أقل، واستهلاك أقل للطاقة.</p></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="نشاط: 4G أم 5G؟" data-time="240">
+<section class="slide" data-stage="learn" data-title="نشاط: 4G أم 5G؟" data-time="240" style="font-size:1.05em">
 <h2><span dir="ltr">4G</span> أم <span dir="ltr">5G</span>؟<small>اضغطي على العبارة ثم على الجيل المناسب</small></h2>
 <div class="sorter"><div class="pool"><button class="chip" data-bin="g4">اختصار لتقنية الاتصالات من الجيل الرابع</button><button class="chip" data-bin="g5">سرعات قصوى تصل إلى 20 جيجابت في الثانية</button><button class="chip" data-bin="g4">سرعات تصل إلى 100 ميجابت في الثانية</button><button class="chip" data-bin="g5">زمن وصول أقل</button><button class="chip" data-bin="g4">تعد أساس اتصالات النطاق العريض المتنقل</button><button class="chip" data-bin="g5">ازدحام أقل واستهلاك أقل للطاقة</button><button class="chip" data-bin="g5">التطور التالي لتقنية شبكة الهاتف المحمول</button></div><div class="bins"><div class="bin" data-bin="g4"><h3 style="color:var(--sky)" dir="ltr">4G</h3></div><div class="bin" data-bin="g5"><h3 style="color:var(--berry)" dir="ltr">5G</h3></div></div><p style="margin:0">العبارات الموزعة: <span class="score"></span></p></div>
 </section>
@@ -4333,15 +4386,15 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>تخزين البيانات: تطور السعة</h2>
 <ul class="blist sm"><li>الحاجة إلى سعة التخزين وسعة أجهزة التخزين تتضاعف خلال فترة زمنية قصيرة. قبل عشرين عامًا، كان جهاز الحاسب المحمول مزودًا بحوالي 40 جيجابايت من البيانات، في حين أن الهاتف الذكي الأساسي في الوقت الحاضر يكون مزودًا بحوالي 30 جيجابايت من مساحة تخزين البيانات (بينما يحتوي جهاز الآيفون على أكثر من 500 جيجابايت). هذا يعني أن كمية البيانات تتزايد بشكل كبير، لذلك علينا باستمرار ابتكار أجهزة جديدة ذات سعة مناسبة لتخزين البيانات، مثل تيرابايت، بيتابايت، إلخ.</li><li>يعكف العلماء على تطوير تقنيات جديدة للتخزين بخلاف طريقة التخزين المغناطيسي وطرق تخزين الحالة الثابتة (<b dir="ltr">SSD</b>)، مثل طرق التخزين البصري والمجسم، كما أن هناك أبحاثًا تُجرى على تقنيات إبداعية لتخزين البيانات من خلال سلاسل البروتينات أو جزيئات الحمض النووي، والتي تَعِدُ بقفزة هائلة في سعات التخزين.</li></ul>
 </section>
-<section class="slide" data-stage="learn" data-title="أمور يجب أخذها في الاعتبار عند تخزين البيانات">
+<section class="slide" data-stage="learn" data-title="أمور يجب أخذها في الاعتبار عند تخزين البيانات" style="font-size:1.05em">
 <h2>تخزين البيانات: أمور مهمة</h2>
 <div class="two" style="align-items:start"><div><p class="lead2" style="margin-bottom:.5rem"><b>بعض الأمور التي يجب أخذها في الاعتبار عند تخزين البيانات:</b></p><ul class="ilist t"><li>التكلفة لوحدة الجيجابايت.</li><li>سرعة الوصول.</li><li>مدة بقاء البيانات.</li><li>استهلاك الطاقة.</li></ul></div><div class="note-box" style="font-size:1.08em;line-height:1.8">أُنشئت مراكز ضخمة للبيانات قابلة للوصول، وتوفّر طاقة حيوية لتقنية المعلومات في مدن مختلفة من مناطق المملكة العربية السعودية؛ بهدف تمكين التحوّل الرّقمي للقطاعات الحكومية والخاصة، وتعزيز البُنية التّحتيّة السّحابيّة للاقتصاد الرقمي المحلي في مجالات الذكاء الاصطناعي، وإنترنت الأشياء والحوسبة والأتمتة، وفق مستهدفات رؤية المملكة 2030.</div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="البايت ومضاعفاته">
+<section class="slide" data-stage="learn" data-title="البايت ومضاعفاته" style="font-size:1.35em">
 <h2>البايت ومضاعفاته</h2>
 <p class="lead2">البايت هو الوحدة الأساسية لتخزين ومعالجة المعلومات في جهاز الحاسب. تحتوي البايت على معلومات قليلة جدًا، لذلك عادةً ما تكون سعة التخزين والمعالجة لأجهزة الحاسب بمضاعفات البايت مثل: الكيلوبايت (<b dir="ltr">KB</b>) والميغابايت (<b dir="ltr">MB</b>) والجيجابايت (<b dir="ltr">GB</b>) والتيرابايت (<b dir="ltr">TB</b>) والبيتا بايت (<b dir="ltr">PB</b>).</p><div style="overflow-x:auto"><table class="conv"><caption>جدول التحويل</caption><tr><td class="u">1KB</td><td>1000B</td><td></td><td></td><td></td><td></td></tr><tr><td class="u">1MB</td><td>1,000,000B</td><td>1,000KB</td><td></td><td></td><td></td></tr><tr><td class="u">1GB</td><td>1,000,000,000B</td><td>1,000,000KB</td><td>1,000MB</td><td></td><td></td></tr><tr><td class="u">1TB</td><td>1,000,000,000,000B</td><td>1,000,000,000KB</td><td>1,000,000MB</td><td>1,000GB</td><td></td></tr><tr><td class="u">1PB</td><td>1,000,000,000,000,000B</td><td>1,000,000,000,000KB</td><td>1,000,000,000MB</td><td>1,000,000GB</td><td>1,000TB</td></tr></table></div>
 </section>
-<section class="slide" data-stage="close" data-title="تغريدة تقنية" data-time="240">
+<section class="slide" data-stage="close" data-title="تغريدة تقنية" data-time="240" style="font-size:1.35em">
 <h2>تغريدة تقنية<small>اكتبي جملة قصيرة تلخص تقنية واحدة من درس اليوم</small></h2>
 <div class="tweets"><div class="tweet"><div class="who"><i></i>طالبة 1</div><div class="ed" data-k="x32a" data-ph="تغريدة عن تقنية من درس اليوم..."></div></div><div class="tweet"><div class="who"><i></i>طالبة 2</div><div class="ed" data-k="x32b" data-ph="تغريدة عن تقنية من درس اليوم..."></div></div><div class="tweet"><div class="who"><i></i>طالبة 3</div><div class="ed" data-k="x32c" data-ph="تغريدة عن تقنية من درس اليوم..."></div></div></div>
 </section>
@@ -4421,22 +4474,22 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 ]<\/script>
 </main><footer class="bar"><div class="nav"><button class="btn" data-nav="prev">→ السابق</button><button class="btn" data-nav="next">التالي ←</button></div><span class="count"></span><span class="title"></span><div class="timer" hidden><span class="t">00:00</span><button class="iconbtn">ابدئي المؤقت</button></div><button class="iconbtn" data-fs>ملء الشاشة</button></footer></div></script>
 <script type="text/plain" id="t33"><div class="app calm th-et-hud"><header class="rail"><span class="course"><b>تقنية رقمية 1-1</b> • الوحدة الثالثة • الدرس الثالث: التقنيات الناشئة</span><nav class="stages"></nav></header><main class="deck"><div class="prog"><i></i></div>
-<section class="slide cover" data-stage="review" data-title="الغلاف">
+<section class="slide cover" data-stage="review" data-title="الغلاف" style="font-size:1.35em">
 <div class="cover-art"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نظارة واقع افتراضي"><g fill="none" stroke="#0B2B33" stroke-width="4" stroke-linejoin="round"><rect x="60" y="80" width="180" height="80" rx="22" fill="#fff"/><path d="M60 110 H30 M240 110 H270"/><path d="M135 160 q15 -18 30 0"/></g><rect x="78" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><rect x="160" y="96" width="62" height="46" rx="12" fill="#0E9AA7"/><g stroke="#FF6B57" stroke-width="4" fill="none"><path d="M20 20 h28 M20 20 v28 M280 20 h-28 M280 20 v28 M20 200 h28 M20 200 v-28 M280 200 h-28 M280 200 v-28"/></g><g fill="#FFC145"><circle cx="150" cy="40" r="9"/><circle cx="110" cy="52" r="5"/><circle cx="190" cy="52" r="5"/></g><g stroke="#0E9AA7" stroke-width="2" stroke-dasharray="4 5"><path d="M150 49 V80 M110 57 L120 80 M190 57 L180 80"/></g></svg></div>
 <h1>التقنيات الناشئة</h1>
 <div class="meta"><span>الوحدة الثالثة: التقنية والحياة</span><span>الدرس الثالث</span><span>الكتاب ص141–144</span></div>
 </section>
-<section class="slide" data-stage="review" data-title="مراجعة: سلسلة الأسئلة" data-time="300">
+<section class="slide" data-stage="review" data-title="مراجعة: سلسلة الأسئلة" data-time="300" style="font-size:1.35em">
 <h2>سلسلة الأسئلة<small>تجيب الطالبة عن البطاقة، ثم تختار زميلة لتجيب عن البطاقة التالية</small></h2>
 <div class="terms"><button class="flip"><div class="in"><div class="f"><span class="q">ما المقصود بإنترنت الأشياء؟</span></div><div class="b">شبكة من الأجهزة المادية والمركبات والأجهزة المنزلية وغيرها تحتوي على إلكترونيات وبرامج ومستشعرات وطرق اتصال تمكنها من التواصل عبر الإنترنت.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">اذكري النوعين الرئيسين للأجهزة القابلة للارتداء.</span></div><div class="b">الساعات الذكية وأجهزة تتبع اللياقة البدنية والأنشطة.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">اذكري سلبية واحدة لاستخدام التقنيات القابلة للارتداء.</span></div><div class="b">مشكلات الخصوصية، أو إمكانية اختراق الحماية وتسريب البيانات، أو التعرض المستمر للموجات الكهرومغناطيسية.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">ما تقنية NFC؟</span></div><div class="b">اتصال المجال القريب، يتيح لجهازين قريبين جدًا من بعضهما تبادل البيانات مثل معلومات الدفع.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">ما السرعة القصوى لتقنية 5G؟</span></div><div class="b">تصل إلى 20 جيجابت في الثانية.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">اذكري ميزتين لتقنية 5G غير النطاق الترددي.</span></div><div class="b">زمن وصول أقل، وازدحام أقل، واستهلاك أقل للطاقة.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">اذكري أمرين يجب أخذهما في الاعتبار عند تخزين البيانات.</span></div><div class="b">التكلفة لوحدة الجيجابايت، وسرعة الوصول، ومدة بقاء البيانات، واستهلاك الطاقة.</div></div></button><button class="flip"><div class="in"><div class="f"><span class="q">كم ميجابايت في 1GB؟</span></div><div class="b">1,000MB</div></div></button></div>
 </section>
-<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: بت أم كيوبت؟" data-time="180">
+<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: بت أم كيوبت؟" data-time="180" style="font-size:0.97em">
 <h2>بت أم كيوبت؟</h2>
 <div class="coin"><div><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="عملة تدور"><ellipse cx="120" cy="215" rx="70" ry="10" fill="#BFE3E4"/><g class="spin"><circle cx="120" cy="110" r="88" fill="#FFC145" stroke="#0B2B33" stroke-width="6"/><circle cx="120" cy="110" r="66" fill="none" stroke="#0B2B33" stroke-width="3" stroke-dasharray="6 6"/><text x="120" y="135" text-anchor="middle" font-size="70" font-family="Changa" font-weight="700" fill="#0B2B33">1</text></g></svg></div><div style="display:flex;flex-direction:column;gap:1rem"><p class="q1">العملة تدور الآن… هل هي على الوجه أم على الكتابة؟</p>
 <div class="vote"><div class="opts opts2"><button class="btn">الوجه</button><button class="btn">الكتابة</button><button class="btn">الاثنان معًا</button></div></div>
 <div class="hrow"><button class="btn" data-reveal="r33c" data-l1="ما علاقة ذلك بدرس اليوم؟" data-l2="إخفاء">ما علاقة ذلك بدرس اليوم؟</button><div class="answer" id="r33c" hidden>تعمل أجهزة الحاسب الكمية من خلال وحدات الكيوبتات متغيرة الحالة، والتي تعتبر مكافئة لوحدات البتات، ولكن بدلًا من وجود وضعي تشغيل وإيقاف فقط كما في البتات الثنائية، يمكن للبت الكمي (كيوبت) أن يكون في وضع التشغيل أو الإيقاف أو كليهما معًا وفق مبدأ يسمى (التراكب الكمي).</div></div></div></div>
 </section>
-<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة">
+<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة" style="font-size:1.15em">
 <span class="note">الوحدة الثالثة • الدرس الثالث</span>
 <h1 class="lesson-title">التقنيات الناشئة</h1>
 <h2 style="font-size:1.3em">أهداف الحصة</h2>
@@ -4446,18 +4499,38 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>الحوسبة الكمية</h2>
 <ul class="blist"><li>تقوم <b>الحوسبة الكمية</b> (<b dir="ltr">Quantum computing</b>) على مبدأ الاستفادة من وجود الجسيمات تحت الذرة في أكثر من حالة في نفس الوقت. ونظرًا لطبيعة تصرف هذه الجسيمات، يمكن تنفيذ العمليات بسرعة أكبر وباستخدام طاقة أقل مقارنة بأجهزة الحاسب التقليدية.</li><li>يمثل البت الواحد في أجهزة الحاسب التقليدية جزءًا واحدًا للبيانات، بينما تعتمد الحوسبة الكمية استخدام البت الكمي أو ما يسمى "كيو بت".</li></ul><div class="note-box">تعمل أجهزة الحاسب الكمية من خلال وحدات الكيوبتات متغيرة الحالة، والتي تعتبر مكافئة لوحدات البتات، ولكن بدلًا من وجود وضعي تشغيل وإيقاف فقط كما في البتات الثنائية، يمكن للبت الكمي (كيوبت) أن يكون في وضع التشغيل أو الإيقاف أو كليهما معًا وفق مبدأ يسمى (التراكب الكمي).</div>
 </section>
-<section class="slide" data-stage="learn" data-title="البت والكيوبت">
+<section class="slide" data-stage="learn" data-title="البت والكيوبت" style="font-size:1.30em">
 <h2>الحوسبة الكمية: البت والكيوبت</h2>
 <p class="lead2" style="font-size:1.4em">للتعرف على الاختلاف بين هذين المفهومين، يمكنك تخيُّل وجود كرة بحيث يمكن للبت أن يوجد في أحد قطبيها فقط أي (1 أو 0)، بينما يمكن للكيوبت أن يوجد في أي نقطة على الكرة. تتجاوز الحوسبة الكمية قوانين الفيزياء التقليدية لتقدم حلولًا تتيح إنشاء معالجات أسرع بكثير (أكثر من مليون مرة) عن تلك المستخدمة حاليًا، لتتعامل مع كميات هائلة من البيانات بشكل مذهل.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="الطباعة ثلاثية الأبعاد">
+<section class="slide" data-stage="learn" data-title="من الواقع في المملكة: أول حاسوب كمي" style="font-size:1.35em">
+<h2>أول حاسوب كمي في المملكة<span class="rtag">من الواقع</span></h2>
+<div class="rfacts">
+<div class="rfact"><b>أرامكو</b><span>دشّنت بالشراكة مع شركة «باسكال» أول حاسوب كمي في المملكة</span></div>
+<div class="rfact"><b>200 كيوبت</b><span>سعة الحاسوب الكمي بحسب اتفاقية تركيبه</span></div>
+<div class="rfact"><b>الظهران</b><span>يقع في مركز بيانات أرامكو، ويمكن الوصول إليه عبر منصة سحابية</span></div>
+</div>
+<p class="lead2">يُستخدم في مسائل صناعية معقدة، مثل تحسين الخدمات اللوجستية للموانئ وتحديد مواقع الآبار.</p>
+</section>
+
+<section class="slide" data-stage="learn" data-title="الطباعة ثلاثية الأبعاد" style="font-size:1.10em">
 <h2>الطباعة ثلاثية الأبعاد</h2>
 <div class="split"><div class="txt"><p class="lead2">أصبح التصنيع حسب الطلب ممكنًا من خلال التقدم التقني مثل <b>الطباعة ثلاثية الأبعاد</b> (<b dir="ltr">3D printing</b>) والقطع بالليزر، وأتاحت هذه التقنيات إنشاء نموذج أولي ثم استخدام طابعة ثلاثية الأبعاد لإنشاء كميات محدودة من منتج معين. وقد أدّى هذا التقدم إلى الحاجة إلى تخزين أقل ونفايات أقل واستهلاك أقل للطاقة، وأسهم في تقليل تكاليف الإنتاج وكميات المواد الخام اللازمة لإنشاء السلع المطلوبة.</p></div><div class="art"><figure class="bookfig"><img src="img/et-3d.webp" alt="الطباعة ثلاثية الأبعاد"><figcaption>من الكتاب ص141</figcaption></figure></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="نوعا الطباعة ثلاثية الأبعاد">
+<section class="slide" data-stage="learn" data-title="نوعا الطباعة ثلاثية الأبعاد" style="font-size:0.96em">
 <h2>نوعا الطباعة ثلاثية الأبعاد</h2>
 <p class="lead2" style="margin:0">هناك نوعين للطباعة ثلاثية الأبعاد هما:</p><div class="two sm" style="align-items:start"><div class="panel"><h3>1. الطباعة ثلاثية الأبعاد على نطاق ضيق</h3><p>هناك العديد من الاستخدامات المختلفة للطباعة ثلاثية الأبعاد في المشاريع الفنية والهندسية والتعليمية. فيمكن لفرق الدعم الفني إنشاء قطعة غيار لآلة لا يمكن توفيرها في أماكن نائية. على سبيل المثال: مركز بحث علمي في القطب الشمالي أو في البحر أو حتى في الفضاء. وهناك بعض التطبيقات الطبية التي استخدمتها في عمليات زرع الأطراف الصناعية وإنشاء الأنسجة الصناعية عن طريق ترسيب طبقات من الخلايا الحية على قاعدة هلامية، مما يطلق عليه "الطباعة الحيوية".</p></div><div class="panel" style="border-top-color:#FF6B57"><h3>2. الطباعة ثلاثية الأبعاد على نطاق واسع</h3><p>يتم استخدام طباعة المنشآت ثلاثية الأبعاد (<b dir="ltr">3DCP</b>) لإنشاء مبانٍ كاملة كالمنازل الصغيرة، وذلك باستخدام الخرسانة أو المواد البلاستيكية أو المشتقات الأخرى. من فوائد هذا النوع من تطبيقات الطباعة الثلاثية الأبعاد: تقليل الحاجة إلى العمالة، وزيادة سرعة الإنشاء والدقة في البناء، وكذلك تقليل إهدار المواد.</p><p style="margin-top:.5rem;color:#FF6B57;font-weight:700">تم إنشاء أول مبنى مطبوع ثلاثي الأبعاد في الاتحاد الأوروبي في أغسطس 2017.</p></div></div>
 </section>
+<section class="slide" data-stage="learn" data-title="من الواقع في المملكة: الطباعة ثلاثية الأبعاد" style="font-size:1.20em">
+<h2>الطباعة ثلاثية الأبعاد في المملكة<span class="rtag">من الواقع</span></h2>
+<div class="rfacts">
+<div class="rfact"><b>جدة 2024</b><span>افتتاح أول جامع في العالم يُبنى بتقنية الطباعة ثلاثية الأبعاد: جامع عبدالعزيز عبدالله شربتلي</span></div>
+<div class="rfact"><b>6 أشهر</b><span>مدة بنائه تقريبًا باستخدام 4 طابعات، على مساحة 5600 م²</span></div>
+<div class="rfact"><b>الرياض 2022</b><span>بناء أول منزل بتقنية الطباعة ثلاثية الأبعاد في المملكة</span></div>
+</div>
+<div class="hrow"><button class="btn" data-reveal="rq33" data-l1="أي نوعي الطباعة ثلاثية الأبعاد يمثله هذا المثال؟" data-l2="إخفاء">أي نوعي الطباعة ثلاثية الأبعاد يمثله هذا المثال؟</button><div class="answer" id="rq33" hidden>الطباعة ثلاثية الأبعاد على نطاق واسع.</div></div>
+</section>
+
 <section class="slide" data-stage="learn" data-title="تقنيات العرض الجديدة">
 <h2>تقنيات العرض الجديدة</h2>
 <ul class="blist"><li>تطورت طرق العرض في الوقت الحاضر بوتيرة سريعة، ففي غضون السنوات القليلة الماضية رأينا شاشات تستخدم أنواعًا مختلفة من التقنيات، مثل شاشات البلورات السائلة (<b dir="ltr">LCD</b>)، أو البلازما (<b dir="ltr">Plasma</b>)، أو شاشات الليد (<b dir="ltr">LED</b>)، وحديثًا شاشات البكسلات ذاتية الإضاءة (<b dir="ltr">OLED</b>).</li><li>يعد جهاز التلفاز عالي الدقة (<b dir="ltr">HDTV</b>) الخيار الأكثر شيوعًا للأشخاص الذين يرغبون في شراء جهاز تلفاز جديد. ومع ذلك، فهو ليس الخيار الأفضل للبيئة. تظهر الدراسات الحديثة أن شاشة التلفاز عالية الدقة (<b dir="ltr">HD</b>) تستهلك طاقة (كهرباء) أكثر من الدقة القياسية، مما يعني أنه يولد انبعاثات كربونية أعلى.</li></ul>
@@ -4466,7 +4539,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <h2>تقنيات العرض الجديدة: الدقة</h2>
 <div class="split"><div class="txt"><p class="lead2">تحتوي بعض أجهزة التلفاز وشاشات جهاز الحاسب اليوم على شاشات عرض بدقة 4K تبلغ 3840 × 2160 بكسل بنسبة عرض إلى ارتفاع تبلغ 16:9، كما تدعم بعض شاشات جهاز الحاسب شاشات 5K التي تحتوي على 5120 × 2880 بكسل. أصبح لدينا مؤخرًا أجهزة تلفاز بدقة 8K أي 7680 × 4320. تشبه شاشة 8K وجود أربع شاشات بدقة 4K، أو 16 شاشة بنمط الدقة العالية الكاملة (<b dir="ltr">Full HD</b>). من المتوقع أن تصبح هذه الدقة الجديدة المعيار القادم لشاشات التلفاز والتصوير السينمائي الرقمي، لذلك يجب أن تستعد لاحتياجات تخزينية للبيانات كبيرة الحجم.</p></div><div class="art"><figure class="bookfig"><img src="img/et-res.webp" alt="دقة الشاشات"><figcaption>من الكتاب ص142</figcaption></figure></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="نقاط يجب مراعاتها (1)">
+<section class="slide" data-stage="learn" data-title="نقاط يجب مراعاتها (1)" style="font-size:1.20em">
 <h2>نقاط تتعلق بتقنيات العرض الجديدة يجب مراعاتها</h2>
 <ul class="ilist"><li>تُعدُّ جميع الشاشات عالية الدقة ورائعة وتعرض صورًا واقعية، ولكن المحتوى الرقمي عالي الدقة غير متوفر على نطاق واسع بعد.</li><li>إن المتطلبات التخزينية للبيانات التي يمكن عرضها على هذه الشاشات أعلى بكثير من تلك المطلوبة عند استخدام الدقة العالية الكاملة (<b dir="ltr">Full HD</b>)، مما يعني أن وسائط التخزين التقليدية لن تكون قادرة على التعامل مع هذا النوع من المحتوى الرقمي.</li></ul>
 </section>
@@ -4485,27 +4558,27 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <p>• تشبه شاشة 8K وجود <span class="blank" data-a="أربع شاشات"></span> بدقة 4K.</p>
 <div class="bank" style="margin-top:.6rem"><button class="chip">طاقة أكثر</button><button class="chip">التراكب الكمي</button><button class="chip">مبانٍ كاملة</button><button class="chip">الذرة</button><button class="chip">أربع شاشات</button><button class="chip">الطباعة الحيوية</button></div></div>
 </section>
-<section class="slide" data-stage="learn" data-title="لنطبق معًا: المحطات" data-time="720">
+<section class="slide" data-stage="learn" data-title="لنطبق معًا: المحطات" data-time="720" style="font-size:1.20em">
 <h2>لنطبق معًا: المحطات</h2>
 <div class="stations"><div class="st"><b>1</b><span>المحطة 1</span><span>تدريب 1</span><span style="color:var(--muted)">الحوسبة السحابية في حياتنا</span></div><div class="st"><b>2</b><span>المحطة 2</span><span>تدريب 2</span><span style="color:var(--muted)">تطبيقات إنترنت الأشياء</span></div><div class="st"><b>3</b><span>المحطة 3</span><span>تدريب 3</span><span style="color:var(--muted)">حماية بياناتك الشخصية</span></div><div class="st"><b>4</b><span>المحطة 4</span><span>تدريب 4</span><span style="color:var(--muted)">احتياجاتك من السعة التخزينية</span></div><div class="st"><b>5</b><span>المحطة 5</span><span>تدريب 5</span><span style="color:var(--muted)">الدفع وشبكات الهاتف والتخزين</span></div></div><p class="lead2" style="text-align:center">تنتقل كل مجموعة بين المحطات الخمس، وتحل تدريب كل محطة في الكتاب ص143–144.</p>
 </section>
-<section class="slide" data-stage="learn" data-title="المحطة 1: تدريب 1" data-time="140">
+<section class="slide" data-stage="learn" data-title="المحطة 1: تدريب 1" data-time="140" style="font-size:1.35em">
 <h2>المحطة 1: تدريب 1</h2>
 <p class="q1">ما التغييرات التي أحدثتها تطبيقات الحوسبة السحابية في نمط حياتنا؟ اطرح بعض الأمثلة على مجالات التعليم والترفيه.</p><p style="margin:0;color:var(--muted);font-size:.8em">الكتاب ص143</p>
 </section>
-<section class="slide" data-stage="learn" data-title="المحطة 2: تدريب 2" data-time="140">
+<section class="slide" data-stage="learn" data-title="المحطة 2: تدريب 2" data-time="140" style="font-size:1.35em">
 <h2>المحطة 2: تدريب 2</h2>
 <p class="q1">هل يمكنك التفكير في تطبيقات إنترنت الأشياء في مجالات الصناعة والطب والمواصلات والنقل؟ فكّر في القضايا التي تنشأ من استخدام إنترنت الأشياء في هذه المجالات؟</p><p style="margin:0;color:var(--muted);font-size:.8em">الكتاب ص143</p>
 </section>
-<section class="slide" data-stage="learn" data-title="المحطة 3: تدريب 3" data-time="140">
+<section class="slide" data-stage="learn" data-title="المحطة 3: تدريب 3" data-time="140" style="font-size:1.35em">
 <h2>المحطة 3: تدريب 3</h2>
 <p class="q1">هل يمكنك حماية بياناتك الشخصية؟ ما الوسائل التي يمكنك الاستعانة بها عند التعامل مع التقنيات الناشئة؟</p><p style="margin:0;color:var(--muted);font-size:.8em">الكتاب ص143</p>
 </section>
-<section class="slide" data-stage="learn" data-title="المحطة 4: تدريب 4" data-time="140">
+<section class="slide" data-stage="learn" data-title="المحطة 4: تدريب 4" data-time="140" style="font-size:0.92em">
 <h2>المحطة 4: تدريب 4</h2>
 <ul class="qs"><li>هل يمكنك حساب احتياجاتك من السعة التخزينية لبياناتك على مدى شهر واحد وكذلك في عام كامل؟</li><li>ما أنواع البيانات المختلفة التي تود الاحتفاظ بها؟</li><li>هل تستخدم جميع ما تقوم بتخزينه من البيانات بشكلٍ دوري؟</li><li>ما نوع التقنية المستخدمة في تخزين الأنواع المختلفة من البيانات، وما المدة المنطقية للاحتفاظ بالبيانات؟</li><li>ما المشاكل التي ستواجهها إذا كنت بحاجة للوصول إلى بياناتك لمدة 30 عامًا؟</li></ul><p style="margin:0;color:var(--muted);font-size:.8em">الكتاب ص144</p>
 </section>
-<section class="slide" data-stage="learn" data-title="المحطة 5: تدريب 5" data-time="140">
+<section class="slide" data-stage="learn" data-title="المحطة 5: تدريب 5" data-time="140" style="font-size:1.30em">
 <h2>المحطة 5: تدريب 5</h2>
 <ul class="qs"><li>كيف أسهمت التقنيات الناشئة في تطور طرق الدفع عبر الهاتف المحمول؟</li><li>ما التأثيرات التي أحدثتها تقنية الجيل الرابع والخامس من تقنية شبكات الهاتف المحمول في مجالات الترفيه والتجارة والطب؟</li><li>ما نوع التقنية المرتبطة بتخزين البيانات؟</li></ul><p style="margin:0;color:var(--muted);font-size:.8em">الكتاب ص144</p>
 </section>
@@ -4590,7 +4663,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </main><footer class="bar"><div class="nav"><button class="btn" data-nav="prev">→ السابق</button><button class="btn" data-nav="next">التالي ←</button></div><span class="count"></span><span class="title"></span><div class="timer" hidden><span class="t">00:00</span><button class="iconbtn">ابدئي المؤقت</button></div><button class="iconbtn" data-fs>ملء الشاشة</button></footer></div></script>
 <script type="text/plain" id="t34"><div class="app calm th-wave"><header class="rail"><span class="course"><b>تقنية رقمية 3</b> • الوحدة الثالثة • الذكاء الاصطناعي في الواقع العملي</span><nav class="stages"></nav></header><main class="deck"><div class="prog"><i></i></div>
 
-<section class="slide cover" data-stage="review" data-title="الغلاف">
+<section class="slide cover" data-stage="review" data-title="الغلاف" style="font-size:1.35em">
 <div class="cover-art"><svg viewBox="0 0 260 190" role="img" aria-label="مساعد صوتي وموجات صوت" xmlns="http://www.w3.org/2000/svg">
 <path d="M22 95 h10 M40 78 v34 M54 62 v66 M68 82 v26 M82 70 v50" stroke="#0E97A6" stroke-width="8" stroke-linecap="round"/>
 <path d="M178 70 v50 M192 82 v26 M206 62 v66 M220 78 v34 M232 95 h8" stroke="#E9545E" stroke-width="8" stroke-linecap="round"/>
@@ -4604,7 +4677,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="meta"><span>الوحدة الثالثة: تطبيقات الهواتف الذكية</span><span>قسم الذكاء الاصطناعي</span><span>الكتاب ص163–165</span></div>
 </section>
 
-<section class="slide" data-stage="review" data-title="مراجعة: من أنا؟" data-time="300">
+<section class="slide" data-stage="review" data-title="مراجعة: من أنا؟" data-time="300" style="font-size:1.35em">
 <h2>مراجعة الدرس السابق: من أنا؟<small>اقرئي الوصف وخمّني المصطلح، ثم اقلبي البطاقة للتحقق</small></h2>
 <div class="terms riddles">
 <button class="flip"><div class="in"><div class="f"><span class="q">أنا جزء من الذكاء الاصطناعي، أساعد الحاسب على التعلم من البيانات والتجربة، تمامًا كما يتعلم البشر بالممارسة.</span></div><div class="b">تعلّم الآلة (<b dir="ltr">Machine learning</b>)</div></div></button>
@@ -4616,7 +4689,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: سمعها خطأ!" data-time="300">
+<section class="slide" data-stage="warm" data-title="نشاط تمهيدي: سمعها خطأ!" data-time="300" style="font-size:1.05em">
 <h2>سمعها خطأ!<small>ناقشي مع زميلتكِ: لماذا أخطأ المساعد الصوتي؟ وماذا قد يحدث بسبب الخطأ؟</small></h2>
 <div class="hcards" style="grid-template-columns:repeat(3,1fr)">
 <div class="hcard"><span class="hn">1</span><p>قالت: «اتصل بأمي»<br>ففهم المساعد: «اتصل بأمين»</p><button class="btn soft" data-reveal="w34a" data-l1="لماذا؟" data-l2="إخفاء">لماذا؟</button><div class="answer" id="w34a" hidden>الكلمتان متشابهتان في النطق، فاتصل بشخص آخر غير المقصود.</div></div>
@@ -4626,7 +4699,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="hrow"><button class="btn" data-reveal="w34z" data-l1="ماذا نستنتج؟" data-l2="إخفاء">ماذا نستنتج؟</button><div class="answer" id="w34z" hidden>المساعد الصوتي يحتاج أن <b>يسمع</b> و<b>يفهم</b> و<b>يرد</b> بشكل صحيح، وقد <b>يخطئ</b>. اليوم نتعرف على كيف يعمل، وكيف نستخدم الذكاء الاصطناعي بمسؤولية.</div></div>
 </section>
 
-<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة">
+<section class="slide" data-stage="goals" data-title="عنوان الدرس وأهداف الحصة" style="font-size:1.05em">
 <span class="note">الوحدة الثالثة • قسم الذكاء الاصطناعي</span>
 <h1 class="lesson-title">المساعد الصوتي وأخلاقيات الذكاء الاصطناعي</h1>
 <h2 style="font-size:1.3em">أهداف الحصة</h2>
@@ -4638,7 +4711,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </ol>
 </section>
 
-<section class="slide" data-stage="learn" data-title="ما المقصود بالمساعد الصوتي؟">
+<section class="slide" data-stage="learn" data-title="ما المقصود بالمساعد الصوتي؟" style="font-size:1.05em">
 <h2>ما المقصود بالمساعد الصوتي؟</h2>
 <div class="split"><div class="txt">
 <ul class="blist">
@@ -4655,7 +4728,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai2-assistant.webp" alt="مساعد صوتي من الكتاب"><figcaption>من الكتاب ص164</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="ماذا يستخدم المساعد الصوتي؟">
+<section class="slide" data-stage="learn" data-title="ماذا يستخدم المساعد الصوتي؟" style="font-size:1.35em">
 <h2>ماذا يستخدم المساعد الصوتي؟</h2>
 <p class="lead wide">يزداد ذكاء المساعد الصوتي مع مرور الوقت من خلال تحليل بيانات الاستخدام. ويتحسن أداؤه كلما زاد استخدامه، لأن نماذج التعلم الآلي تتعلم من هذه الأمثلة الواقعية.</p>
 <h3 style="margin:.6rem 0 .3rem;font-size:1.25em">يستخدم المساعد الصوتي:</h3>
@@ -4668,7 +4741,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="مثال: ما الطقس اليوم؟">
+<section class="slide" data-stage="learn" data-title="مثال: ما الطقس اليوم؟" style="font-size:1.35em">
 <h2>على سبيل المثال: عندما تسأل «ما الطقس اليوم؟»</h2>
 <div class="flow3">
 <div class="fs"><span class="hn">1</span><p>يتعرف على الكلمات<br><b>(التعرف على الكلام)</b>.</p></div>
@@ -4678,7 +4751,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <p class="lead wide" style="margin-top:1rem">تستخدم المساعدات الصوتية الذكاء الاصطناعي لفهم اللغة الطبيعية اليومية، وليس فقط الأوامر مثل "تشغيل" أو "إيقاف".</p>
 </section>
 
-<section class="slide" data-stage="learn" data-title="نشاط: أي تقنية؟" data-time="240">
+<section class="slide" data-stage="learn" data-title="نشاط: أي تقنية؟" data-time="240" style="font-size:1.15em">
 <h2>أي تقنية تعمل الآن؟<small>اضغطي على الخطوة ثم على التقنية التي تعمل فيها</small></h2>
 <div class="sorter">
 <div class="pool">
@@ -4698,7 +4771,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="أمثلة على الذكاء الاصطناعي في الحياة اليومية">
+<section class="slide" data-stage="learn" data-title="أمثلة على الذكاء الاصطناعي في الحياة اليومية" style="font-size:1.35em">
 <h2>أمثلة على الذكاء الاصطناعي في الحياة اليومية</h2>
 <div class="hcards" style="grid-template-columns:1fr 1fr">
 <div class="hcard"><span class="hn">1</span><p><b>التنبؤ بالطقس:</b> يُمكّن الذكاء الاصطناعي من توفير معلومات تنبؤ بالطقس أكثر دقة وحداثة مقارنة بالطرق التقليدية، وذلك من خلال تحليل كميات هائلة من البيانات من مصادر متنوعة.</p></div>
@@ -4707,7 +4780,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="disc"><span class="dl">المناقشة</span><p>ما الأمثلة الأخرى على الذكاء الاصطناعي التي تستخدمينها في يومكِ؟</p></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="أخلاقيات الذكاء الاصطناعي">
+<section class="slide" data-stage="learn" data-title="أخلاقيات الذكاء الاصطناعي" style="font-size:1.05em">
 <h2>أخلاقيات الذكاء الاصطناعي</h2>
 <div style="display:grid;grid-template-columns:3fr 1fr;gap:1.2rem;align-items:center">
 <div><p class="lead">يعدّ استخدام الذكاء الاصطناعي فعّالًا، ولكن يجب أن نفكّر مليًا في كيفية استخدامه.</p>
@@ -4747,7 +4820,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="ربط المفاهيم: تخطيط شجري">
+<section class="slide" data-stage="learn" data-title="ربط المفاهيم: تخطيط شجري" style="font-size:1.25em">
 <h2>ربط المفاهيم<small>اضغطي على كل فرع لإظهاره</small></h2>
 <div class="ctree">
 <div class="root">الذكاء الاصطناعي في الواقع العملي</div>
@@ -4759,7 +4832,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="close" data-title="مسابقة الفرق" data-time="420">
+<section class="slide" data-stage="close" data-title="مسابقة الفرق" data-time="420" style="font-size:1.05em">
 <h2>مسابقة الفرق<small>تجيب الفرق بالتناوب، وكل إجابة صحيحة نقطة</small></h2>
 <div class="teams" style="margin:0 0 .4rem;font-size:.85em"><div class="team">الفريق الأول <button data-minus>−</button><span class="pts2">0</span><button data-plus>+</button></div><div class="team">الفريق الثاني <button data-minus>−</button><span class="pts2">0</span><button data-plus>+</button></div></div>
 <div class="mcqs" style="font-size:.95em">
@@ -4783,7 +4856,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </main><footer class="bar"><div class="nav"><button class="btn" data-nav="prev">→ السابق</button><button class="btn" data-nav="next">التالي ←</button></div><span class="count"></span><span class="title"></span><div class="timer" hidden><span class="t">00:00</span><button class="iconbtn">ابدئي المؤقت</button></div><button class="iconbtn" data-fs>ملء الشاشة</button></footer></div></script>
 <script type="text/plain" id="t35"><div class="app calm th-wave"><header class="rail"><span class="course"><b>تقنية رقمية 3</b> • الوحدة الثالثة • الذكاء الاصطناعي في الواقع العملي</span><nav class="stages"></nav></header><main class="deck"><div class="prog"><i></i></div>
 
-<section class="slide cover" data-stage="review" data-title="الغلاف">
+<section class="slide cover" data-stage="review" data-title="الغلاف" style="font-size:1.35em">
 <div class="cover-art"><svg viewBox="0 0 260 190" role="img" aria-label="هاتف فيه مساعد صوتي" xmlns="http://www.w3.org/2000/svg">
 <rect x="92" y="10" width="76" height="150" rx="14" fill="#2B1B5E"/>
 <rect x="100" y="26" width="60" height="118" rx="6" fill="#ECE6FA"/>
@@ -4800,7 +4873,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <div class="meta"><span>الوحدة الثالثة: تطبيقات الهواتف الذكية</span><span>تطبيق عملي على مطوّر التطبيقات MIT</span><span>الكتاب ص165–171</span></div>
 </section>
 
-<section class="slide" data-stage="review" data-title="مراجعة: رتّبي الخطوات" data-time="240">
+<section class="slide" data-stage="review" data-title="مراجعة: رتّبي الخطوات" data-time="240" style="font-size:1.20em">
 <h2>مراجعة الدرس السابق: رتّبي الخطوات<small>اضغطي على الخطوات بالترتيب الصحيح في كل عمود</small></h2>
 <div class="grid two">
 <div class="panel"><h3>عندما تسألين: «ما الطقس اليوم؟»</h3>
@@ -4856,7 +4929,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai3-screen.webp" alt="خصائص الشاشة من الكتاب" class="shot"><figcaption>من الكتاب ص165</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="إضافة الترتيب الأفقي">
+<section class="slide" data-stage="learn" data-title="إضافة الترتيب الأفقي" style="font-size:1.25em">
 <h2>إضافة مكوّن HorizontalArrangement (الترتيب الأفقي)</h2>
 <div class="split"><div class="txt">
 <ol class="list big">
@@ -4868,7 +4941,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai3-harr.webp" alt="إضافة الترتيب الأفقي من الكتاب" class="shot"><figcaption>من الكتاب ص166</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="مكونات داخل الترتيب الأفقي">
+<section class="slide" data-stage="learn" data-title="مكونات داخل الترتيب الأفقي" style="font-size:1.35em">
 <h2>إضافة مكونات داخل الترتيب الأفقي</h2>
 <div class="split"><div class="txt">
 <ol class="list big">
@@ -4880,7 +4953,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai3-comp.webp" alt="إضافة التسمية ومربع النص والزر من الكتاب" class="shot"><figcaption>من الكتاب ص167</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="ترتيب أفقي آخر وصورة المساعد">
+<section class="slide" data-stage="learn" data-title="ترتيب أفقي آخر وصورة المساعد" style="font-size:1.35em">
 <h2>إضافة ترتيب أفقي آخر وصورة تمثّل المساعد الصوتي</h2>
 <div class="split"><div class="txt">
 <ol class="list big">
@@ -4892,7 +4965,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai3-img.webp" alt="إضافة الترتيب الأفقي الثاني والصورة من الكتاب" class="shot"><figcaption>من الكتاب ص168</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="زر الميكروفون والمكونات الأخرى">
+<section class="slide" data-stage="learn" data-title="زر الميكروفون والمكونات الأخرى" style="font-size:1.20em">
 <h2>زر الميكروفون ومكونات الذكاء الاصطناعي</h2>
 <div class="split"><div class="txt">
 <ol class="list big" start="5">
@@ -4905,7 +4978,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div><div class="art"><figure class="bookfig"><img src="img/ai3-media.webp" alt="إضافة الزر وعارض الويب ومكونات الوسائط من الكتاب" class="shot"><figcaption>من الكتاب ص169</figcaption></figure></div></div>
 </section>
 
-<section class="slide" data-stage="learn" data-title="نشاط: ما وظيفة المكوّن؟" data-time="240">
+<section class="slide" data-stage="learn" data-title="نشاط: ما وظيفة المكوّن؟" data-time="240" style="font-size:1.25em">
 <h2>ما وظيفة المكوّن؟<small>اضغطي على المكوّن ثم على وظيفته في التطبيق • المطابقات الصحيحة: <span class="score">0 / 5</span></small></h2>
 <div class="match">
 <div class="col a">
@@ -4936,7 +5009,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 <p class="lead wide" style="margin-top:.8rem">يستخدم مساعد الذكاء الاصطناعي تقنيات التعرف على الكلام للسماع، ومعالجة اللغة الطبيعية (<b dir="ltr">NLP</b>) للفهم، و<b dir="ltr">text-to-speech</b> (تحويل النص إلى كلام) للرد.</p>
 </section>
 
-<section class="slide" data-stage="learn" data-title="خطوات البرمجة">
+<section class="slide" data-stage="learn" data-title="خطوات البرمجة" style="font-size:1.15em">
 <h2>خطوات البرمجة</h2>
 <ol class="list big">
 <li>ابدئي بإنشاء متغيرين عامين: <b dir="ltr">name</b> (الاسم) و<b dir="ltr">message</b> (الرسالة)، يبدأ كلاهما كنص فارغ.</li>
@@ -4948,12 +5021,12 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </ol>
 </section>
 
-<section class="slide" data-stage="learn" data-title="اللبنات البرمجية">
+<section class="slide" data-stage="learn" data-title="اللبنات البرمجية" style="font-size:1.15em">
 <h2>اللبنات البرمجية للمساعد الصوتي</h2>
 <figure class="bookfig" style="text-align:center"><img src="img/ai3-blocks.webp" alt="لبنات المساعد الصوتي من الكتاب" style="max-height:62vh;max-width:100%"><figcaption>من الكتاب ص171</figcaption></figure>
 </section>
 
-<section class="slide practice" data-stage="practice" data-title="انتقلي للتطبيق العملي" data-time="1080">
+<section class="slide practice" data-stage="practice" data-title="انتقلي للتطبيق العملي" data-time="1080" style="font-size:1.35em">
 <div class="art"><svg viewBox="0 0 260 190" role="img" aria-label="ميكروفون" xmlns="http://www.w3.org/2000/svg"><circle cx="130" cy="92" r="70" fill="#2B1B5E"/><rect x="112" y="44" width="36" height="66" rx="18" fill="#fff"/><path d="M96 96 a34 34 0 0 0 68 0 M130 130 v20 M110 152 h40" stroke="#0E97A6" stroke-width="9" fill="none" stroke-linecap="round"/></svg></div>
 <div class="big">انتقلي للتطبيق العملي</div>
 <div class="tasks">
@@ -4965,7 +5038,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-reveal]');
 </div>
 </section>
 
-<section class="slide" data-stage="close" data-title="بطاقة الخروج: الإدخال والمعالجة والإخراج" data-time="300">
+<section class="slide" data-stage="close" data-title="بطاقة الخروج: الإدخال والمعالجة والإخراج" data-time="300" style="font-size:1.35em">
 <h2>بطاقة الخروج<small>اكتبي كيف تعمل دورة الذكاء الاصطناعي في المساعد الصوتي الذي بنيتِه</small></h2>
 <div class="kwl">
 <div class="col"><h3>الإدخال</h3><div class="ed" data-k="x35a" data-ph="ماذا تُدخل المستخدمة؟ وبأي مكوّن؟"></div></div>
