@@ -100,8 +100,35 @@ def send(text):
             time.sleep(5)
 
 
+def already_done(mode):
+    """True إذا سبق تشغيل آخر لنفس الفترة اليوم (لمنع تكرار الرسائل)."""
+    repo, run_id, gh = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_TOKEN")
+    if not (repo and run_id and gh):
+        return False
+    today = dt.datetime.now(RIYADH).date().isoformat()
+    url = f"https://api.github.com/repos/{repo}/actions/runs?per_page=100&created=%3E%3D{today}T00:00:00%2B03:00"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            runs = json.load(r)["workflow_runs"]
+    except Exception as e:  # noqa: BLE001
+        print("could not check other runs:", e)
+        return False
+    me = next((x for x in runs if str(x["id"]) == run_id), None)
+    for x in runs:
+        if str(x["id"]) == run_id or x.get("display_title") != f"bell-{mode}":
+            continue
+        earlier = me is None or x["created_at"] <= me["created_at"]
+        if earlier and (x["status"] != "completed" or x["conclusion"] == "success"):
+            print("another run already handles this window:", x["id"])
+            return True
+    return False
+
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "morning"
+    if mode in WINDOWS and already_done(mode):
+        return
     if mode == "test":
         send("✅ منبّه الحصص يعمل! ستصلك الإشعارات في مواعيد الحصص من الأحد إلى الخميس.")
         return

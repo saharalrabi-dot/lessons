@@ -1,0 +1,32 @@
+name: منبّه الحصص (الفترة الصباحية)
+run-name: bell-morning
+
+on:
+  schedule:
+    # عدة مواعيد احتياطية لأن GitHub قد يؤخر أو يتخطى بعض التشغيلات؛ يعمل أولها فقط
+    - cron: "7 2 * * 0-4"    # 5:07 الرياض
+    - cron: "37 2 * * 0-4"   # 5:37
+    - cron: "7 3 * * 0-4"    # 6:07
+    - cron: "33 3 * * 0-4"   # 6:33
+
+concurrency:
+  group: class-bell-morning
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  bell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/bell
+      - run: python3 .github/bell/bell.py morning
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}

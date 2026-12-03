@@ -1,0 +1,32 @@
+name: منبّه الحصص (الفترة النهارية)
+run-name: bell-midday
+
+on:
+  schedule:
+    - cron: "7 5 * * 0-4"    # 8:07 الرياض
+    - cron: "37 5 * * 0-4"   # 8:37
+    - cron: "7 6 * * 0-4"    # 9:07
+    - cron: "37 6 * * 0-4"   # 9:37
+    - cron: "17 7 * * 0-4"   # 10:17
+
+concurrency:
+  group: class-bell-midday
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  bell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/bell
+      - run: python3 .github/bell/bell.py midday
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}

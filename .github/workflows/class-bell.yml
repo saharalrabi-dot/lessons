@@ -1,9 +1,7 @@
-name: منبّه الحصص
+name: منبّه الحصص (تشغيل يدوي)
+run-name: bell-${{ inputs.mode }}
 
 on:
-  schedule:
-    - cron: "30 2 * * 0-4"   # 5:30 صباحًا بتوقيت الرياض (الأحد–الخميس)
-    - cron: "15 6 * * 0-4"   # 9:15 صباحًا بتوقيت الرياض
   workflow_dispatch:
     inputs:
       mode:
@@ -11,8 +9,12 @@ on:
         default: test
 
 concurrency:
-  group: class-bell-${{ github.event.schedule || inputs.mode }}
+  group: class-bell-${{ inputs.mode }}
   cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
   bell:
@@ -22,16 +24,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: .github/bell
-      - name: Run bell
+      - run: python3 .github/bell/bell.py "${{ inputs.mode }}"
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            MODE="${{ inputs.mode }}"
-          elif [ "${{ github.event.schedule }}" = "30 2 * * 0-4" ]; then
-            MODE=morning
-          else
-            MODE=midday
-          fi
-          python3 .github/bell/bell.py "$MODE"
+          GITHUB_TOKEN: ${{ github.token }}
