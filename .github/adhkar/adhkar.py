@@ -12,8 +12,8 @@ import urllib.request
 import uuid
 
 RIYADH = dt.timezone(dt.timedelta(hours=3))
-TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID") or "561305444"
+TOKEN = os.environ.get("ADHKAR_BOT_TOKEN", "")  # توكن بوت الأذكار المستقل (من BotFather)
+CHAT_ID = os.environ.get("ADHKAR_CHAT_ID") or "561305444"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 EVERY_MIN = 20  # كل كم دقيقة
@@ -111,6 +111,9 @@ def remind(when):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "run"
+    if not TOKEN:
+        print("لم يُضف توكن بوت الأذكار بعد (ADHKAR_BOT_TOKEN)")
+        return
     now = dt.datetime.now(RIYADH)
     if mode == "test":
         post("sendMessage", {"chat_id": CHAT_ID, "text": "✅ بوت الأذكار يعمل! سيذكّرك كل 20 دقيقة من 5 الفجر إلى 11 الليل."})
