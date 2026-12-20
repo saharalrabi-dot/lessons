@@ -1,4 +1,4 @@
-"""بوت الأذكار: يرسل ذكرًا أو دعاءً على تلقرام كل 20 دقيقة بالتناوب.
+"""بوت الأذكار: يرسل ذكرًا أو دعاءً على تلقرام كل 15 دقيقة بالتناوب.
 
 يعمل من GitHub Actions على فترات (كل فترة تشغيل واحد)، وينتظر حتى موعد كل تذكير ثم يرسله.
 """
@@ -16,9 +16,9 @@ TOKEN = os.environ.get("ADHKAR_BOT_TOKEN", "")  # توكن بوت الأذكار
 CHAT_ID = os.environ.get("ADHKAR_CHAT_ID") or "561305444"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-EVERY_MIN = 20  # كل كم دقيقة
+EVERY_MIN = 15  # كل كم دقيقة
 
-# الترتيب يتكرر كل 4 تذكيرات (كل 20 دقيقة):
+# الترتيب يتكرر كل 4 تذكيرات (كل 15 دقيقة):
 # الصلاة على النبي ← ذكر قصير ← ربنا آتنا ← دعاء من الأدعية
 SALAH = "اللهم صلِّ وسلِّم على نبينا محمد ﷺ"
 HASANA = "ربنا آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار"
@@ -106,7 +106,7 @@ def pick(when):
 
 
 def remind(when):
-    post("sendMessage", {"chat_id": CHAT_ID, "text": "📿 " + pick(when)})
+    post("sendMessage", {"chat_id": CHAT_ID, "text": pick(when)})
 
 
 def main():
@@ -116,9 +116,9 @@ def main():
         return
     now = dt.datetime.now(RIYADH)
     if mode == "test":
-        post("sendMessage", {"chat_id": CHAT_ID, "text": "✅ بوت الأذكار يعمل! سيذكّرك كل 20 دقيقة من 5 الفجر إلى 11 الليل."})
+        post("sendMessage", {"chat_id": CHAT_ID, "text": "بوت الأذكار يعمل، وسيذكّرك كل 15 دقيقة من 5 الفجر إلى 11 الليل."})
         for i in range(4):
-            remind(now.replace(hour=6, minute=0) + dt.timedelta(minutes=20 * i))
+            remind(now.replace(hour=6, minute=0) + dt.timedelta(minutes=15 * i))
         return
     # الفترة الحالية، أو القادمة إن كانت تبدأ خلال ساعة
     window = next(((lo, hi) for lo, hi in WINDOWS

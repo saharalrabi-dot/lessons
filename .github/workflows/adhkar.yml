@@ -1,4 +1,4 @@
-name: بوت الأذكار (كل 20 دقيقة)
+name: بوت الأذكار (كل 15 دقيقة)
 run-name: adhkar-${{ inputs.mode || 'run' }}
 
 on:
