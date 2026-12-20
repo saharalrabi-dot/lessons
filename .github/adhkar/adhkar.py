@@ -4,6 +4,7 @@
 """
 import datetime as dt
 import json
+import random
 import os
 import sys
 import time
@@ -54,9 +55,9 @@ DUAS = [
     "اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك أنبت، وبك خاصمت، وإليك حاكمت، فاغفر لي ما قدّمت وما أخّرت، وما أسررت وما أعلنت، أنت المقدّم وأنت المؤخّر، لا إله إلا أنت، ولا حول ولا قوة إلا بالله",
 ]
 
-# فترات التشغيل اليومية بتوقيت الرياض (من 5 الفجر إلى 11 الليل)
-# كل فترة أقل من 6 ساعات (حد GitHub لمدة التشغيل الواحد)
-WINDOWS = [("05:00", "10:00"), ("10:00", "15:00"), ("15:00", "20:00"), ("20:00", "23:01")]
+# يعمل 24 ساعة: 6 فترات كل واحدة 4 ساعات (حد GitHub للتشغيل الواحد 6 ساعات)
+WINDOW_STARTS = [0, 4, 8, 12, 16, 20]  # بتوقيت الرياض
+WINDOW_HOURS = 4
 LATE_LIMIT = dt.timedelta(minutes=4)  # لا يُرسل تذكير فات وقته بأكثر من 4 دقائق
 
 
@@ -92,21 +93,21 @@ def post(method, data, files=None):
             time.sleep(5)
 
 
-def pick(when):
-    slot = (when.hour * 60 + when.minute) // EVERY_MIN
-    kind, n = slot % 4, slot // 4
-    if kind == 0:
-        return SALAH
-    if kind == 1:
-        return SHORT[n % len(SHORT)]
-    if kind == 2:
-        return HASANA
-    day = when.toordinal() * 18  # حتى لا تبدأ الأدعية من نفس الدعاء كل يوم
-    return DUAS[(day + n) % len(DUAS)]
+last = None
 
 
-def remind(when):
-    post("sendMessage", {"chat_id": CHAT_ID, "text": pick(when)})
+def pick():
+    global last
+    while True:
+        group = random.choice([[SALAH], SHORT, [HASANA], DUAS])
+        text = random.choice(group)
+        if text != last:
+            last = text
+            return text
+
+
+def remind(when=None):
+    post("sendMessage", {"chat_id": CHAT_ID, "text": pick()})
 
 
 def main():
@@ -116,27 +117,27 @@ def main():
         return
     now = dt.datetime.now(RIYADH)
     if mode == "test":
-        post("sendMessage", {"chat_id": CHAT_ID, "text": "بوت الأذكار يعمل، وسيذكّرك كل 15 دقيقة من 5 الفجر إلى 11 الليل."})
-        for i in range(4):
-            remind(now.replace(hour=6, minute=0) + dt.timedelta(minutes=15 * i))
+        post("sendMessage", {"chat_id": CHAT_ID, "text": "بوت الأذكار يعمل، وسيذكّرك كل 15 دقيقة طوال اليوم."})
+        remind()
         return
-    # الفترة الحالية، أو القادمة إن كانت تبدأ خلال ساعة
-    window = next(((lo, hi) for lo, hi in WINDOWS
-                   if at(now, lo) - dt.timedelta(hours=1) <= now < at(now, hi)), None)
-    if not window:
-        print("outside reminder hours")
-        return
-    lo, hi = at(now, window[0]), at(now, window[1])
+    # الفترة الحالية (كل تشغيل ينتظر نهاية فترته، فالتشغيل التالي يبدأ مع الفترة الجديدة)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    lo = max(midnight + dt.timedelta(hours=h) for h in WINDOW_STARTS if midnight + dt.timedelta(hours=h) <= now)
+    hi = lo + dt.timedelta(hours=WINDOW_HOURS)
     t = lo
     while t < hi:
         wait = (t - dt.datetime.now(RIYADH)).total_seconds()
         if wait > 0:
             print(f"waiting {int(wait)}s for {t:%H:%M}")
             time.sleep(wait)
-            remind(t)
+            remind()
         elif -wait <= LATE_LIMIT.total_seconds():
-            remind(t)
+            remind()
         t += dt.timedelta(minutes=EVERY_MIN)
+    # ينتظر حتى نهاية الفترة، حتى لا يكرر التشغيل التالي آخر تذكير
+    rest = (hi - dt.datetime.now(RIYADH)).total_seconds()
+    if rest > 0:
+        time.sleep(rest)
 
 
 if __name__ == "__main__":
